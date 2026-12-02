@@ -104,8 +104,10 @@ header #gnb>ul>li.jn-menu>a:after{content:"";display:inline-block;width:6px;heig
 /* 바닥글 시연용 표시 */
 footer .jn-demo{display:block;margin-top:6px;font-size:12px;opacity:.8}
 /* 주 메뉴 8칸(기술자료 추가): 공식 7칸과 같은 전체 폭 안에 맞춤 */
-@media(min-width:1401px){header #gnb>ul{grid-template-columns:repeat(8, 122.5px)}}
-@media(min-width:1721px){header #gnb>ul{grid-template-columns:repeat(8, 140px)}}
+/* A안(12-02 21:50): 공식 7칸 폭·위치는 그대로 두고 기술자료만 인재채용 오른쪽에 덧붙임(격자 폭에 넣지 않음) */
+@media(min-width:1401px) and (max-width:1679px){header #gnb>ul{grid-template-columns:repeat(8, 122.5px)}} /* 이 폭은 덧붙이면 돋보기와 겹쳐 8칸 균등 유지 */
+@media(min-width:1680px){header #gnb>ul>li.jn-menu{position:absolute;left:100%;top:0;width:122.5px}}
+@media(min-width:1721px){header #gnb>ul>li.jn-menu{width:140px}}
 .jn .code-h span:last-child{flex:1 1 220px;text-align:right;min-width:0}
 @media (max-width:720px){.jn .code-h span:last-child{text-align:left}}
 /* 기술자료 페이지(시안 4) */
