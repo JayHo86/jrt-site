@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>공압 그리퍼 · JRT 시연용 (공식 사이트 아님)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.lay{display:flex;flex-wrap:wrap;gap:32px;margin-top:40px;align-items:flex-start}
+.side{flex:0 0 220px;display:flex;flex-direction:column;gap:2px}
+.side a{padding:10px 12px;border-radius:6px;font-size:14px;color:var(--ink2);text-decoration:none}
+.side a.on{background:var(--blue-bg);color:var(--blue-d);font-weight:600}
+.main{flex:1 1 600px;min-width:0}
+@media (max-width:720px){.side{flex:1 1 100%;flex-direction:row;flex-wrap:wrap}}
+</style>
+</head>
+<body data-page="product">
+<div id="site-header"></div>
+<div class="crumb"><div class="wrap">홈 › 제품 정보 › <b style="color:var(--ink)">공압 그리퍼</b></div></div>
+
+<section class="wrap">
+  <div style="margin-top:48px;display:flex;flex-direction:column;gap:8px">
+    <span class="eyebrow">PNEUMATIC GRIPPER</span>
+    <h1 class="h2">공압 그리퍼</h1>
+  </div>
+  <div class="lay">
+    <nav class="side" aria-label="제품 분류">
+      <a href="#" title="시연 범위 밖">전동 그리퍼</a>
+      <a class="on" href="gripper.html">공압 그리퍼</a>
+      <a href="#" title="시연 범위 밖">슬라이드 실린더</a>
+      <a href="#" title="시연 범위 밖">로타리 실린더</a>
+      <a href="#" title="시연 범위 밖">오토 툴 체인저</a>
+      <a href="#" title="시연 범위 밖">전동 액추에이터</a>
+    </nav>
+    <div class="main">
+      <p class="note" style="margin:0 0 16px">시연에서는 AF46만 상세 페이지(주문 코드 선택 · 도면 받기)가 있습니다.</p>
+      <div class="pgrid" id="plist"></div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="site.js"></script>
+<script>
+(function(){
+  var L = ['AF101','AF02','AF04P','AF105P','AF10','AF13','AF14','AF15','AF316','AF416','AF28D','AF28DS','AF30','AF30L','JPGB','AF46N','AF46','AF56L','AF26','RAF56N','MF16','AF17','AF117','AF24'];
+  var h = '';
+  L.forEach(function(n){
+    var live = n === 'AF46';
+    h += '<a class="pcard' + (live ? ' hl' : '') + '" href="' + (live ? 'af46.html' : '#') + '"' + (live ? '' : ' title="시연 범위 밖"') + '>' +
+      '<img src="p_' + n + '.jpg" alt="' + n + '" loading="lazy"><span><b>' + n + (n === 'AF316' ? ', AF316L' : '') + '</b><small>' + (live ? '상세 · 도면' : '') + '</small></span></a>';
+  });
+  document.getElementById('plist').innerHTML = h;
+})();
+</script>
+</body>
+</html>

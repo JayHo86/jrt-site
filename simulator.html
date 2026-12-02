@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>제품 추천 검토 · JRT 시연용 (공식 사이트 아님)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.simbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 0}
+.frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--canvas);height:calc(100vh - 220px);min-height:560px;position:relative}
+.frame iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.wait{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;color:var(--muted);font-size:14px;background:var(--canvas)}
+.wait b{color:var(--ink);font-size:18px}
+.ftr{margin-top:24px}
+</style>
+</head>
+<body data-page="tech">
+<div id="site-header"></div>
+<div class="crumb"><div class="wrap">홈 › <a href="tech.html" style="color:inherit">기술자료</a> › <b style="color:var(--ink)">제품 추천 검토</b></div></div>
+
+<section class="wrap">
+  <div class="simbar">
+    <b style="font-size:18px">제품 추천 검토</b>
+    <span class="tag" style="background:var(--blue-bg);color:var(--blue-d)">직교 + 그리퍼</span>
+    <span class="note" style="margin-left:auto">레이아웃 검토용 · 승인도 아님 · 금액 · 납기는 영업 담당자 문의</span>
+    <a class="btn btn-line" id="newWin" href="#" target="_blank" rel="noopener" style="font-size:13px;padding:0 14px">새 창으로 열기</a>
+  </div>
+  <div class="frame">
+    <div class="wait" id="wait">
+      <b>시뮬레이터를 불러오는 중입니다</b>
+      <span>시뮬레이터는 회사 서버(NAS)에서 실행됩니다. 화면이 계속 나오지 않으면 서버 연결 준비 중입니다.</span>
+    </div>
+    <iframe id="sim" title="제품 추천 검토 시뮬레이터" loading="lazy" referrerpolicy="no-referrer"></iframe>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="site.js"></script>
+<script>
+(function(){
+  var u = window.JRT_SIM_URL, f = document.getElementById('sim'), w = document.getElementById('wait');
+  document.getElementById('newWin').href = u;
+  f.addEventListener('load', function(){ w.style.display = 'none'; });
+  f.src = u;
+})();
+</script>
+</body>
+</html>

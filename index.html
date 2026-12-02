@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>JRT 시연용 홈페이지 (공식 사이트 아님)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.hero{background:var(--canvas);border-bottom:1px solid var(--line)}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:stretch}
+.hero .txt{flex:1 1 480px;padding:96px 0 88px;display:flex;flex-direction:column;gap:28px}
+.hero .txt p{margin:0;font-size:18px;line-height:1.7;color:var(--ink2);max-width:520px}
+.hero .pic{flex:1 1 480px;min-height:440px;position:relative;overflow:hidden}
+.hero .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 60%}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));border-left:1px solid var(--line)}
+.steps div{padding:28px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.steps b{font-size:17px}.steps span{font-size:14px;color:var(--muted)}
+.sec-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin:88px 0 32px}
+.cta{background:var(--midnight);color:#fff;border-radius:12px;padding:32px;display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-top:56px}
+.cta div{flex:1 1 420px;display:flex;flex-direction:column;gap:6px}
+.cta b{font-size:22px}.cta span{font-size:14px;color:#c3cfe6}
+@media (max-width:720px){.hero .txt{padding:48px 0}.hero .pic{min-height:260px}}
+</style>
+</head>
+<body data-page="home">
+<div id="site-header"></div>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="txt">
+      <span class="eyebrow">JOOKANG ROBOTECH · GRIPPING SOLUTIONS</span>
+      <h1 class="h1">With a Wide Range<br>Of Products<br>And Solutions</h1>
+      <p>창의적인 사고와 끊임없는 도전으로 고객이 만족할 수 있는 최상의 제품을 제공합니다</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a class="btn btn-blue" href="af46.html">도면 받기 →</a>
+        <a class="btn btn-line" href="simulator.html">조합 추천 받기</a>
+      </div>
+    </div>
+    <div class="pic"><img src="hero.jpg" alt="주강로보테크 그리퍼"></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="steps">
+    <div><span class="mono" style="font-size:12px">STEP 1</span><b>조건 입력</b><span>워크 크기 · 질량, 이송 거리, 목표 CT</span></div>
+    <div><span class="mono" style="font-size:12px">STEP 2</span><b>추천 · 옵션 확정</b><span>직교 · 그리퍼 · 모듈 옵션을 고르고 3D로 확인</span></div>
+    <div><span class="mono" style="font-size:12px">STEP 3</span><b>도면 받기</b><span>품번 이름 그대로 DXF · STEP · PDF</span></div>
+  </div>
+
+  <div class="sec-h">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <span class="eyebrow">PRODUCT</span>
+      <h2 class="h2">자동화기술의 미래, 주강로보테크의 손으로</h2>
+    </div>
+    <a href="gripper.html" style="font-size:14px;font-weight:600;color:var(--ink);text-decoration:none">공압 그리퍼 전체 →</a>
+  </div>
+  <div class="pgrid">
+    <a class="pcard" href="af46.html"><img src="p_AF46.jpg" alt="AF46"><span><b>AF46</b><small>3-Finger</small></span></a>
+    <a class="pcard" href="gripper.html"><img src="p_AF46N.jpg" alt="AF46N"><span><b>AF46N</b><small>3-Finger</small></span></a>
+    <a class="pcard" href="gripper.html"><img src="p_AF30.jpg" alt="AF30"><span><b>AF30</b><small>2-Finger</small></span></a>
+    <a class="pcard" href="gripper.html"><img src="p_AF02.jpg" alt="AF02"><span><b>AF02</b><small>Gripper</small></span></a>
+  </div>
+
+  <div class="cta">
+    <div><span class="mono" style="font-size:12px;color:#8fb0ff">SELECTION TOOL</span><b>어떤 조합이 맞는지 모르시나요?</b><span>워크 크기 · 질량, 이송 거리, 목표 CT만 넣으면 직교 + 그리퍼 추천 구성과 배치도를 바로 받습니다.</span></div>
+    <a class="btn" style="background:#fff;color:var(--ink)" href="simulator.html">제품 추천 검토 시작 →</a>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="site.js"></script>
+</body>
+</html>
