@@ -1,0 +1,28 @@
+input {background-color: unset;}
+.info_wrap .info {text-align: center;}
+
+
+header #gnb>ul {grid-template-columns: repeat(7, 140px);}
+
+
+@media (max-width: 1400px) {
+    #container.business .sales.korea {grid-template-columns: repeat(2, 1fr) !important}
+    header #gnb>ul {grid-template-columns: repeat(7, 80px);}
+}
+@media (max-width: 767px) {
+    #container.business .sales.korea {grid-template-columns: repeat(1, 1fr) !important}
+}
+
+.main_bg_01 {display: none;}
+@media (max-width:767px) {
+    .main_bg_00 {display: none;}
+    .main_bg_01 {display: block;}
+}
+
+.con-text {
+    text-align: center;
+    figure {
+        &.image  {margin: 0 auto; text-align: center;}
+        &.image-style-side {margin-left: auto; float: right;}
+    }
+}

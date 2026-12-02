@@ -1,0 +1,90 @@
+.editor-content figure.image {
+    max-width: 100%;
+    margin: 0 auto
+}
+
+.editor-content figure[class=image] {
+    text-align: center
+}
+
+.editor-content figure[class=table] {
+    border-collapse: collapse;
+    border-spacing: 0;
+    height: 100%;
+    width: 100%
+}
+
+.editor-content figure[class=table] table {
+    border: 1px solid #bfbfbf;
+    width: 100%;
+}
+
+.editor-content figure[class=table] table th,
+.editor-content figure[class=table] table td {
+    border: 1px solid #bfbfbf;
+    padding: .4em
+}
+
+.editor-content figure[class=table] table th {
+    background-color: rgba(0, 0, 0, .05)
+}
+
+.editor-content img {
+    max-width: 100%;
+    height: auto
+}
+
+.editor-content figure.image.image-style-align-left {
+    float: left;
+    margin: 0 20px 20px 0
+}
+
+.editor-content figure.image.image-style-align-center {
+    margin: 20px auto;
+    text-align: center
+}
+
+.editor-content figure.image.image-style-align-right {
+    float: right;
+    margin: 0 0 20px 20px
+}
+
+.editor-content figure.image.image-style-side {
+    float: right;
+    width: 50%;
+    margin: 0 0 20px 20px
+}
+
+.editor-content figure.image.image-style-block-align-left {
+    margin-right: auto;
+    margin-left: 0;
+    display: block;
+    text-align: left
+}
+
+.editor-content figure.image.image-style-block-align-center {
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+    text-align: center
+}
+
+.editor-content figure.image.image-style-block-align-right {
+    margin-left: auto;
+    margin-right: 0;
+    display: block;
+    text-align: right
+}
+
+.editor-content figure.image figcaption {
+    font-size: 13px;
+    color: #777;
+    text-align: center;
+    margin-top: 8px
+}
+
+@media(max-width: 767px) {
+    .editor-content figure.image {
+        width: 100% !important
+    }
+}
