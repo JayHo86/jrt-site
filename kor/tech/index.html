@@ -161,19 +161,67 @@
 <div id="tab-menu"><div class="inner"><a href="../main/index.html" class="home-btn"><img src="../images/home_btn.svg" alt=""></a><div><span>기술자료</span><ul><li><a href="../about/greeting.html">회사소개</a></li><li><a href="https://www.jrtfa.com/kor/product/products.html">제품 정보</a></li><li><a href="https://www.jrtfa.com/kor/business/korea.html">영업망</a></li><li><a href="https://www.jrtfa.com/kor/data/list.html">PR</a></li><li><a href="https://www.jrtfa.com/kor/support/list.html">지원</a></li><li><a href="https://www.jrtfa.com/kor/contact/inquiry.html">고객센터</a></li><li><a href="https://www.jrtfa.com/kor/recruit/list.html">인재채용</a></li><li class='active'><a href="index.html">기술자료</a></li></ul></div><div><span>기술자료</span><ul><li class='active'><a href="index.html">기술자료</a></li><li><a href="simulator.html">제품 추천 검토</a></li></ul></div></div></div>
     </div></div>
     <div class="contents"><div class="section"><div class="inner jn">
-<div class="jn-head"><div><span class="eb">TECHNICAL DATA</span><h2>설계에 바로 쓰는 도면과 선정 도구<span class="new">NEW</span></h2></div></div>
-<p class="lead">필요한 도면을 품번 그대로 받고, 어떤 조합이 맞는지 모를 때는 조건만 넣어 추천 구성을 확인하세요. 결과는 레이아웃 검토용이며 주문 확정은 영업 담당자 확인으로 진행합니다.</p>
-<h3 class="grp">선정 · 시뮬레이션</h3>
-<div class="tools">
-  <a class="tile dark" href="simulator.html"><span class="k">NEW</span><b>제품 추천 검토</b><span>워크 크기 · 질량, 이송 거리, 목표 CT를 넣으면 직교(JLD) + 그리퍼 추천 구성, 3D 동작, CT, 필요 공간, 판정, 배치도</span><span class="go">시작 →</span></a>
-  <div class="tile off"><span class="k">준비 중</span><b>그리퍼 선정</b><span>워크와 파지 조건으로 그리퍼 모델 · 행정 계열 추천</span></div>
-  <div class="tile off"><span class="k">준비 중</span><b>실린더 선정</b><span>상하 실린더 · 회전 실린더(SDRJ) 선정과 판정</span></div>
+<div class="jn-head"><div><span class="eb">TECHNICAL DATA</span><h2>설계에 바로 쓰는 도면과 선정 도구<span class="new">NEW</span></h2></div>
+  <label class="jn-search"><span>품번 · 제품명으로 바로 찾기</span><span class="box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5b6678" stroke-width="2.4" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg><input id="jnQ" type="search" placeholder="예: AF46, JLD65, 직교" autocomplete="off"></span></label>
 </div>
-<h3 class="grp" id="jn-cad">도면 다운로드 센터</h3>
-<div class="tools">
-  <a class="tile" href="../product/af46.html#jn-config"><span class="k">CAD · 공압 그리퍼</span><b>AF46</b><span>옵션을 고르면 그 품번 이름으로 2D(DXF) · 3D(STEP) · PDF</span><span class="go">옵션 선택 · 도면 받기 →</span></a>
-  <div class="tile off"><span class="k">준비 중</span><b>다른 제품</b><span>제품별로 차례로 추가합니다</span></div>
+<p class="lead">품번을 알면 바로 도면을, 모르면 조건만 넣어 추천 구성을 받습니다. 결과는 레이아웃 검토용이며 주문 확정은 영업 담당자 확인으로 진행합니다.</p>
+<div class="jn-tech">
+  <nav class="jn-cats" aria-label="분류">
+    <span class="cap">CATEGORY</span>
+    <button type="button" data-cat="all" class="on" aria-pressed="true">전체<i>3</i></button>
+    <button type="button" data-cat="sel" aria-pressed="false">선정 · 시뮬레이션<i>1</i></button>
+    <button type="button" data-cat="cad" aria-pressed="false" id="jn-cad">도면 · CAD<i>1</i></button>
+    <button type="button" data-cat="pdf" aria-pressed="false">카탈로그<i>1</i></button>
+    <p class="tip">모든 도구는 로그인 없이 씁니다. 받은 파일 이름과 2D 표제란 품명은 선택한 품번으로 나갑니다.</p>
+  </nav>
+  <section class="jn-list" aria-label="도구 목록">
+    <div class="jn-lh"><h3 id="jnHead">전체</h3><span id="jnCount">3개</span></div>
+
+    <a class="jn-tool" data-cat="sel" data-keys="제품 추천 검토 직교 jld jld45 jld65 jld65l jld85 jld120 jld165 jld210 주행부 시뮬레이터 추천 조합 x-z 3축 캔틸레버 갠트리" href="simulator.html">
+      <span class="th dark"><svg width="140" height="92" viewBox="0 0 140 92" role="img" aria-label="직교 2축 조합 그림"><rect x="10" y="14" width="120" height="10" rx="2" fill="#5d7bb8"/><rect x="80" y="24" width="12" height="44" rx="2" fill="#2f6fed"/><rect x="76" y="68" width="20" height="8" rx="2" fill="#c3cfe6"/><rect x="82" y="76" width="8" height="10" rx="1" fill="#ffc94d"/><path d="M 14 86 H 126" stroke="#8fb0ff" stroke-dasharray="3 3"/></svg></span>
+      <span class="bd"><span class="nm">제품 추천 검토<em>NEW</em></span>
+        <span class="ds">직교(JLD) + 그리퍼 조합을 조건으로 추천하고 3D 동작, CT, 필요 공간, 판정을 보여 줍니다.</span>
+        <span class="io"><b>입력</b><span>축 구성, 워크 크기 · 질량, 이송 거리, 목표 CT</span><b>결과</b><span>추천 품번 · 수량, 판정, 배치도, 조합 STEP</span></span></span>
+      <span class="sd"><span class="ft"><i>DXF</i><i>PDF</i><i>STEP</i></span><span class="tm">약 3분</span><span class="go">시작 →</span></span>
+    </a>
+
+    <a class="jn-tool" data-cat="cad" data-keys="af46 그리퍼 공압 3-finger 3핑거 도면 cad" href="../product/af46.html#jn-config">
+      <span class="th"><svg width="140" height="92" viewBox="0 0 140 92" role="img" aria-label="그리퍼 도면 그림"><rect x="44" y="40" width="52" height="34" rx="3" fill="none" stroke="#0b1220" stroke-width="1.5"/><rect x="50" y="18" width="12" height="22" fill="none" stroke="#0b1220" stroke-width="1.5"/><rect x="78" y="18" width="12" height="22" fill="none" stroke="#0b1220" stroke-width="1.5"/><path d="M 40 82 H 100 M 40 78 V 86 M 100 78 V 86" stroke="#2f6fed" stroke-width="1.2"/><text x="60" y="90" font-family="IBM Plex Mono, monospace" font-size="8" fill="#2f6fed">Φ40</text></svg></span>
+      <span class="bd"><span class="nm">AF46 · 옵션 선택 · 도면 받기<em>NEW</em></span>
+        <span class="ds">공압 3-Finger 그리퍼 AF46의 옵션을 고르면 그 품번 이름으로 도면이 나옵니다.</span>
+        <span class="io"><b>입력</b><span>행정 옵션, 실린더 직경, 배관, 센터 푸셔, 상시 개폐, 센서</span><b>결과</b><span>완성 품번, 2D 외형도, 3D 클로즈 · 오픈, PDF</span></span></span>
+      <span class="sd"><span class="ft"><i>DXF</i><i>STEP</i><i>PDF</i></span><span class="tm">약 1분</span><span class="go">옵션 고르기 →</span></span>
+    </a>
+
+    <a class="jn-tool" data-cat="pdf" data-keys="카탈로그 pdf 사양 공압 그리퍼" href="../product/list_3.html">
+      <span class="th"><svg width="140" height="92" viewBox="0 0 140 92" role="img" aria-label="카탈로그 그림"><rect x="48" y="10" width="44" height="72" rx="3" fill="#ffffff" stroke="#0b1220" stroke-width="1.5"/><path d="M 56 24 H 84 M 56 32 H 84 M 56 40 H 76" stroke="#8b95a7" stroke-width="2"/><rect x="56" y="50" width="28" height="22" fill="#e8efff"/></svg></span>
+      <span class="bd"><span class="nm">제품 카탈로그</span>
+        <span class="ds">제품 상세 화면에서 제품군별 카탈로그 PDF를 받습니다. 사양표와 주문코드 표가 들어 있습니다.</span>
+        <span class="io"><b>입력</b><span>제품군</span><b>결과</b><span>카탈로그 PDF</span></span></span>
+      <span class="sd"><span class="ft"><i>PDF</i></span><span class="tm">바로 받기</span><span class="go">목록 보기 →</span></span>
+    </a>
+
+    <div class="jn-empty" id="jnEmpty" hidden>찾는 품번이 목록에 없습니다. 제품 정보에서 찾거나 영업 담당자에게 문의하세요.</div>
+    <div class="jn-prep"><b>준비 중</b><span>그리퍼 선정</span><span aria-hidden="true">·</span><span>실린더 선정 (상하 · 회전 SDRJ)</span><span aria-hidden="true">·</span><span>다른 제품 도면 받기</span></div>
+  </section>
 </div>
+<script>
+(function(){
+  var cat='all', q=document.getElementById('jnQ'), tools=[].slice.call(document.querySelectorAll('.jn-tool')),
+      btns=[].slice.call(document.querySelectorAll('.jn-cats button')), NAMES={all:'전체',sel:'선정 · 시뮬레이션',cad:'도면 · CAD',pdf:'카탈로그'};
+  function run(){
+    var k=(q.value||'').trim().toLowerCase(), n=0;
+    tools.forEach(function(t){ var ok=(cat==='all'||t.dataset.cat===cat)&&(!k||(t.dataset.keys+' '+t.textContent).toLowerCase().indexOf(k)>=0); t.hidden=!ok; if(ok)n++; });
+    document.getElementById('jnHead').textContent=NAMES[cat]; document.getElementById('jnCount').textContent=n+'개';
+    document.getElementById('jnEmpty').hidden=n>0;
+  }
+  btns.forEach(function(b){ b.addEventListener('click',function(){ cat=b.dataset.cat; btns.forEach(function(x){ var on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); }); run(); }); });
+  q.addEventListener('input',run);
+  function fromHash(){ if(location.hash==='#jn-cad'){ var c=document.getElementById('jn-cad'); if(c)c.click(); } }
+  fromHash(); window.addEventListener('hashchange',fromHash);
+})();
+</script>
+
     </div></div></div>
 </div>
 
