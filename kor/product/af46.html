@@ -313,9 +313,10 @@ AIR PORT의 분기 구조로 선택 사용이 가능하며 밑면 AIR PORT(BP) �
           <div class="dl" id="dl"></div>
           <div style="display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line);flex-wrap:wrap">
             <button class="btn btn-blue" type="button" id="dlBtn">3D STEP 받기</button>
+            <button class="btn btn-blue" type="button" id="dlBtn2">2D DXF 받기</button>
             <a class="btn btn-ink" href="../tech/simulator.html">이 그리퍼로 직교 조합 검토 →</a>
           </div>
-          <p class="note" id="dlMsg" style="padding:0 14px 12px">파일 이름이 선택한 품번으로 나갑니다. 시연 범위: AF46 · SN · SS, 보어 30 ~ 95, NO · NC 제외. 2D와 PDF는 준비 중입니다.</p>
+          <p class="note" id="dlMsg" style="padding:0 14px 12px">파일 이름이 선택한 품번으로 나갑니다. 시연 범위: AF46 · SN · SS, 보어 30 ~ 95, NO · NC 제외. PDF는 준비 중입니다.</p>
         </div>
       </section>
     </div>
@@ -500,11 +501,10 @@ AIR PORT의 분기 구조로 선택 사용이 가능하며 밑면 AIR PORT(BP) �
     $('kv').innerHTML='<div><small>개폐 범위 (직경)</small><b>'+(r==null?'-':r+' mm')+'</b></div><div><small>JAW 1개 행정</small><b>'+(st==null?'-':st+' mm')+'</b></div><div><small>중량 (표준형)</small><b>'+MASS[k]+' kg</b></div>';
     var okB=['30','40','55','75','95'].indexOf(s.bore)>=0, okS=!s.spr, ok=okB&&okS;
     var why=!okB?'보어 '+s.bore+' 준비 중':!okS?'NO · NC 준비 중':'';
-    var rows=[['3D STEP','.step',ok?'받기 가능':why,ok],['2D DXF','.dxf','준비 중',false],['PDF','.pdf','준비 중',false]];
-    $('dl').innerHTML='<span class="h">형식</span><span class="h">파일 이름</span><span class="h">상태</span>'+rows.map(function(x){var g=x[3]?'':' style="color:#9aa3b0"';return '<b'+g+'>'+x[0]+'</b><span class="fn"'+g+'>'+pn+x[1]+'</span><span'+(x[3]?' style="color:#1a4fd6;font-weight:600"':'')+'>'+x[2]+'</span>';}).join('')+(ok&&!s.cp?'<span style="grid-column:1/-1;font-size:12px">센터 푸셔 없는 형상은 준비 중이라 STEP은 푸셔가 포함된 원본으로 나갑니다.</span>':'');
+    var rows=[['3D STEP','.step',ok?'받기 가능':why,ok],['2D DXF','.dxf',ok?'받기 가능':why,ok],['PDF','.pdf','준비 중',false]];
+    $('dl').innerHTML='<span class="h">형식</span><span class="h">파일 이름</span><span class="h">상태</span>'+rows.map(function(x){var g=x[3]?'':' style="color:#9aa3b0"';return '<b'+g+'>'+x[0]+'</b><span class="fn"'+g+'>'+pn+x[1]+'</span><span'+(x[3]?' style="color:#1a4fd6;font-weight:600"':'')+'>'+x[2]+'</span>';}).join('')+(ok&&!s.cp?'<span style="grid-column:1/-1;font-size:12px">센터 푸셔 없는 형상은 준비 중이라 STEP은 푸셔가 포함된 원본으로 나갑니다. 2D는 CP 치수가 함께 있는 원본 도면입니다.</span>':'');
     if(s.msgPn&&s.msgPn!==pn){ $('dlMsg').innerHTML=$('dlMsg').dataset.base; s.msgPn=''; }
-    $('dlBtn').disabled=!ok; $('dlBtn').textContent=ok?'3D STEP 받기':'준비 중인 사양';
-    $('dlBtn').dataset.pn=pn;
+    ['dlBtn','dlBtn2'].forEach(function(id,i){var b=$(id); b.disabled=!ok; b.textContent=ok?(i?'2D DXF 받기':'3D STEP 받기'):'준비 중인 사양'; b.dataset.pn=pn; b.dataset.f=i?'dxf':'step';});
     // 형상
     var bw=150+k*22,cx=260,lh=s.spr?56:26,bh=92+k*8,ly=340-lh,by=ly-bh,jw=26+k*2,jh=54+k*3,jy=by-jh,gap=18+k*2,cpw=18+k*2,cph=34,sh=40,sy=by+22,s1x=cx+bw/2+2,cl=cab?120:60;
     var g='<line x1="20" y1="340" x2="500" y2="340" stroke="#aab3c2" stroke-width="1.5" stroke-dasharray="8 4"/>'+
@@ -527,9 +527,9 @@ AIR PORT의 분기 구조로 선택 사용이 가능하며 밑면 AIR PORT(BP) �
     if(t.dataset.k){ set(t.dataset.k,t.dataset.v); }
     else if(t.dataset.go){ s.focus=+t.dataset.go; render(); var r=$('row'+t.dataset.go); if(r)r.scrollIntoView({behavior:'smooth',block:'center'}); }
     else if(t.id==='copy'){ var v=$('pn').textContent; if(navigator.clipboard)navigator.clipboard.writeText(v); t.textContent='복사됨'; setTimeout(function(){t.textContent='품번 복사';},1200); }
-    else if(t.id==='dlBtn'){ var p=t.dataset.pn; s.msgPn=p; var u=(window.JRT_CAD_URL||'')+'?f=step&pn='+encodeURIComponent(p);
+    else if(t.id==='dlBtn'||t.id==='dlBtn2'){ var p=t.dataset.pn, ff=t.dataset.f; s.msgPn=p; var u=(window.JRT_CAD_URL||'')+'?f='+ff+'&pn='+encodeURIComponent(p);
       var a=document.createElement('a'); a.href=u; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove();
-      $('dlMsg').innerHTML='<span class="mono">'+p+'.step</span> 받기를 시작했습니다. 형상은 회사 원본 그대로이고 파일 이름과 STEP 머리 이름만 품번으로 바뀝니다. 품번 해석은 참고용이며 주문 확정은 영업 담당 확인으로 합니다.'; }
+      $('dlMsg').innerHTML='<span class="mono">'+p+'.'+ff+'</span> 받기를 시작했습니다. 형상은 회사 원본 그대로이고 '+(ff==='dxf'?'파일 이름과 표제란 모델명 · File Name만':'파일 이름과 STEP 머리 이름만')+' 품번으로 바뀝니다. 품번 해석은 참고용이며 주문 확정은 영업 담당 확인으로 합니다.'; }
     else if(t.id==='dlAll'){ $('dlMsg').innerHTML='<b style="color:var(--red)">준비 중:</b> 전 모델 묶음 받기는 시연 범위 밖입니다.'; }
   });
   $('dlMsg').dataset.base=$('dlMsg').innerHTML;
