@@ -289,8 +289,13 @@ AIR PORT의 분기 구조로 선택 사용이 가능하며 밑면 AIR PORT(BP) �
                                     <p style="text-align:center;"><img src="../../upload/17429463286201.jpg"><br>&nbsp;</p>                                </div>
                             </div>
                                     <section class="jn jn-config" id="jn-config" aria-label="옵션 선택 · 도면 받기">
-  <div class="jn-head"><div><span class="eb">OPTION · CAD</span><h2>옵션 선택 · 도면 받기<span class="new">NEW</span></h2></div><span class="sub">위 주문코드 표의 칸을 고르면 품번이 만들어지고, 그 품번 이름으로 도면을 받습니다</span></div>
-  <div class="zone">
+  <div class="jn-head"><div><span class="eb">OPTION · CAD</span><h2>옵션 선택 · 도면 받기<span class="new">NEW</span></h2></div><span class="sub">사양을 알면 "사양 선택", 워크 조건만 알면 "추천 받기"에서 그리퍼를 고르고 그 품번 이름으로 도면을 받습니다</span></div>
+  <div class="gtabs" role="tablist" aria-label="그리퍼 고르는 방법"><button type="button" role="tab" aria-selected="true" data-gt="cfg">사양 선택</button><button type="button" role="tab" aria-selected="false" data-gt="rec">추천 받기</button></div>
+  <div class="zone" id="gt_rec" hidden>
+    <p class="note" style="margin:0 0 10px">워크 질량 · 형상 · 치수를 넣으면 AF46 그리퍼를 추천하고, 추천 품번으로 3D · 2D 도면을 받을 수 있습니다. 일반 이송 조건 기준이며 레이아웃 검토용입니다.</p>
+    <iframe id="gsim" title="그리퍼 추천" style="width:100%;height:1150px;border:1px solid var(--line);background:#fff;display:block"></iframe>
+  </div>
+  <div class="zone" id="gt_cfg">
     <section class="card" aria-label="품번 구성" style="overflow:hidden">
       <div class="code-h"><b style="font-size:13px">품번 구성</b><span style="font-size:12px;color:var(--muted)">번호를 누르면 아래 항목으로 · 회색 칸 = 무기호(표준)</span></div>
       <div class="code-b"><div class="segs" id="segs"></div><div class="pn"><b id="pn"></b><button class="btn btn-line" id="copy" type="button" style="font-size:13px;padding:0 14px">품번 복사</button></div></div>
@@ -535,6 +540,12 @@ AIR PORT의 분기 구조로 선택 사용이 가능하며 밑면 AIR PORT(BP) �
   $('dlMsg').dataset.base=$('dlMsg').innerHTML;
   render();
 })();
+// H75 사양 선택 / 추천 받기 탭. 추천 받기는 시뮬레이터 그리퍼 단독 모드(?mode=grip)를 띄움(처음 열 때 불러옴)
+(function(){var t=document.querySelector('#jn-config .gtabs');if(!t)return;
+  t.addEventListener('click',function(e){var b=e.target.closest('button[data-gt]');if(!b)return;var k=b.dataset.gt;
+    [].forEach.call(t.querySelectorAll('button'),function(x){x.setAttribute('aria-selected',String(x===b));});
+    document.getElementById('gt_cfg').hidden=k!=='cfg';document.getElementById('gt_rec').hidden=k!=='rec';
+    var f=document.getElementById('gsim');if(k==='rec'&&!f.src)f.src=(window.JRT_SIM_URL||'')+'?mode=grip';});})();
 
 </script>
 </body>
