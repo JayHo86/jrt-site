@@ -161,12 +161,17 @@
 <div id="tab-menu"><div class="inner"><a href="../main/index.html" class="home-btn"><img src="../images/home_btn.svg" alt=""></a><div><span>기술자료</span><ul><li><a href="../about/greeting.html">회사소개</a></li><li><a href="https://www.jrtfa.com/kor/product/products.html">제품 정보</a></li><li><a href="https://www.jrtfa.com/kor/business/korea.html">영업망</a></li><li><a href="https://www.jrtfa.com/kor/data/list.html">PR</a></li><li><a href="https://www.jrtfa.com/kor/support/list.html">지원</a></li><li><a href="https://www.jrtfa.com/kor/contact/inquiry.html">고객센터</a></li><li><a href="https://www.jrtfa.com/kor/recruit/list.html">인재채용</a></li><li class='active'><a href="index.html">기술자료</a></li></ul></div><div><span>제품 추천 검토</span><ul><li><a href="index.html">기술자료</a></li><li class='active'><a href="simulator.html">제품 추천 검토</a></li></ul></div></div></div>
     </div></div>
     <div class="contents"><div class="section"><div class="inner jn">
-<div class="simbar"><b style="font-size:20px">제품 추천 검토</b><span class="tag" style="background:var(--blue-bg);color:var(--blue-d)">직교 + 그리퍼</span>
+<div class="simbar"><b style="font-size:20px">제품 추천 검토</b>
 <span class="note" style="margin-left:auto">레이아웃 검토용 · 승인도 아님 · 금액 · 납기는 영업 담당자 문의</span>
 <a class="btn btn-line" id="newWin" href="#" target="_blank" rel="noopener" style="font-size:13px;min-height:36px;padding:0 14px">새 창으로 열기</a></div>
+<div class="gtabs" role="tablist" aria-label="검토 방법"><button type="button" role="tab" aria-selected="true" data-m="">직교 + 그리퍼</button><button type="button" role="tab" aria-selected="false" data-m="grip">그리퍼만</button></div>
 <div class="frame"><div class="wait" id="wait"><b>시뮬레이터를 불러오는 중입니다</b><span>시뮬레이터는 회사 서버(NAS)에서 실행됩니다. 화면이 계속 나오지 않으면 서버 연결 준비 중입니다.</span></div>
 <iframe id="sim" title="제품 추천 검토 시뮬레이터" referrerpolicy="no-referrer"></iframe></div>
-<script>(function(){var u='https://jsho1109.synology.me/jrt-demo/simulator/',f=document.getElementById('sim'),w=document.getElementById('wait');document.getElementById('newWin').href=u;f.addEventListener('load',function(){w.style.display='none';});f.src=u;})();</script>
+<script>(function(){var u='https://jsho1109.synology.me/jrt-demo/simulator/',f=document.getElementById('sim'),w=document.getElementById('wait'),n=document.getElementById('newWin'),t=document.querySelector('.gtabs');
+f.addEventListener('load',function(){w.style.display='none';});
+function go(m){var s=u+(m?'?mode='+m:'');[].forEach.call(t.querySelectorAll('button'),function(b){b.setAttribute('aria-selected',String(b.dataset.m===m));});n.href=s;w.style.display='';f.src=s;}
+t.addEventListener('click',function(e){var b=e.target.closest('button[data-m]');if(b)go(b.dataset.m);});
+go(location.hash==='#grip'?'grip':'');})();</script>
     </div></div></div>
 </div>
 
