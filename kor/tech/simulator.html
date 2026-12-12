@@ -164,13 +164,13 @@
 <div class="simbar"><b style="font-size:20px">제품 추천 검토</b>
 <span class="note" style="margin-left:auto">레이아웃 검토용 · 승인도 아님 · 금액 · 납기는 영업 담당자 문의</span>
 <a class="btn btn-line" id="newWin" href="#" target="_blank" rel="noopener" style="font-size:13px;min-height:36px;padding:0 14px">새 창으로 열기</a></div>
-<div class="gtabs" role="tablist" aria-label="검토 방법"><button type="button" role="tab" aria-selected="true" data-m="">직교 + 그리퍼</button><button type="button" role="tab" aria-selected="false" data-m="grip">그리퍼만</button></div>
+<div class="simsel"><label for="simKind">검토 대상</label><select id="simKind"><option value="">직교 + 그리퍼 조합</option><option value="grip">공압 그리퍼 (AF46)</option></select></div>
 <div class="frame"><div class="wait" id="wait"><b>시뮬레이터를 불러오는 중입니다</b><span>시뮬레이터는 회사 서버(NAS)에서 실행됩니다. 화면이 계속 나오지 않으면 서버 연결 준비 중입니다.</span></div>
 <iframe id="sim" title="제품 추천 검토 시뮬레이터" referrerpolicy="no-referrer"></iframe></div>
-<script>(function(){var u='https://jsho1109.synology.me/jrt-demo/simulator/',f=document.getElementById('sim'),w=document.getElementById('wait'),n=document.getElementById('newWin'),t=document.querySelector('.gtabs');
+<script>(function(){var u='https://jsho1109.synology.me/jrt-demo/simulator/',f=document.getElementById('sim'),w=document.getElementById('wait'),n=document.getElementById('newWin'),t=document.getElementById('simKind');
 f.addEventListener('load',function(){w.style.display='none';});
-function go(m){var s=u+(m?'?mode='+m:'');[].forEach.call(t.querySelectorAll('button'),function(b){b.setAttribute('aria-selected',String(b.dataset.m===m));});n.href=s;w.style.display='';f.src=s;}
-t.addEventListener('click',function(e){var b=e.target.closest('button[data-m]');if(b)go(b.dataset.m);});
+function go(m){var s=u+(m?'?mode='+m:'');t.value=m;n.href=s;w.style.display='';f.src=s;history.replaceState(null,'',m?'#'+m:location.pathname+location.search);}
+t.addEventListener('change',function(){go(t.value);});
 go(location.hash==='#grip'?'grip':'');})();</script>
     </div></div></div>
 </div>
