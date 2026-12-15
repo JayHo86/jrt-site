@@ -155,23 +155,31 @@
                 </ul>
             </div>
         </div>
-    </header><div id="container" class="sub tech">
+    </header><div id="container" class="sub tech simp">
 <style>#container.tech #svis{background-image:url("../product/images/svis.jpg");background-repeat:no-repeat;background-size:cover;background-position:center}</style>
+<style>/* H91 시뮬레이터 페이지: 배너를 낮게(메뉴 줄만), 검토 대상 선택을 제목 줄에 합치고, 들어오면 도구 위치로 이동 → 페이지 스크롤과 창 안 스크롤 겹침 줄임 */
+#container.tech.simp #svis{height:165px}#container.tech.simp #svis .title{display:none}
+#container.tech.simp .contents .section{padding-top:20px}
+.jn .simbar .simsel{padding:0;margin:0}
+.jn .frame{height:calc(100vh - 172px);min-height:560px}
+body:has(#container.simp) .floating-btn,body:has(#container.simp) .floating_amuten{display:none}</style>
     <div id="svis"><div class="inner"><div class="title"><h3>제품 추천 검토</h3><h2>기술자료</h2></div>
 <div id="tab-menu"><div class="inner"><a href="../main/index.html" class="home-btn"><img src="../images/home_btn.svg" alt=""></a><div><span>기술자료</span><ul><li><a href="../about/greeting.html">회사소개</a></li><li><a href="https://www.jrtfa.com/kor/product/products.html">제품 정보</a></li><li><a href="https://www.jrtfa.com/kor/business/korea.html">영업망</a></li><li><a href="https://www.jrtfa.com/kor/data/list.html">PR</a></li><li><a href="https://www.jrtfa.com/kor/support/list.html">지원</a></li><li><a href="https://www.jrtfa.com/kor/contact/inquiry.html">고객센터</a></li><li><a href="https://www.jrtfa.com/kor/recruit/list.html">인재채용</a></li><li class='active'><a href="index.html">기술자료</a></li></ul></div><div><span>제품 추천 검토</span><ul><li><a href="index.html">기술자료</a></li><li class='active'><a href="simulator.html">제품 추천 검토</a></li></ul></div></div></div>
     </div></div>
     <div class="contents"><div class="section"><div class="inner jn">
 <div class="simbar"><b style="font-size:20px">제품 추천 검토</b>
+<div class="simsel"><label for="simKind">검토 대상</label><select id="simKind"><option value="">직교 + 그리퍼 조합</option><option value="grip">공압 그리퍼 (AF46)</option></select></div>
 <span class="note" style="margin-left:auto">레이아웃 검토용 · 승인도 아님 · 금액 · 납기는 영업 담당자 문의</span>
 <a class="btn btn-line" id="newWin" href="#" target="_blank" rel="noopener" style="font-size:13px;min-height:36px;padding:0 14px">새 창으로 열기</a></div>
-<div class="simsel"><label for="simKind">검토 대상</label><select id="simKind"><option value="">직교 + 그리퍼 조합</option><option value="grip">공압 그리퍼 (AF46)</option></select></div>
 <div class="frame"><div class="wait" id="wait"><b>시뮬레이터를 불러오는 중입니다</b><span>시뮬레이터는 회사 서버(NAS)에서 실행됩니다. 화면이 계속 나오지 않으면 서버 연결 준비 중입니다.</span></div>
 <iframe id="sim" title="제품 추천 검토 시뮬레이터" referrerpolicy="no-referrer"></iframe></div>
 <script>(function(){var u='https://jsho1109.synology.me/jrt-demo/simulator/',f=document.getElementById('sim'),w=document.getElementById('wait'),n=document.getElementById('newWin'),t=document.getElementById('simKind');
 f.addEventListener('load',function(){w.style.display='none';});
 function go(m){var s=u+(m?'?mode='+m:'');t.value=m;n.href=s;w.style.display='';f.src=s;history.replaceState(null,'',m?'#'+m:location.pathname+location.search);}
 t.addEventListener('change',function(){go(t.value);});
-go(location.hash==='#grip'?'grip':'');})();</script>
+go(location.hash==='#grip'?'grip':'');
+function toTool(){var b=document.querySelector('.jn .simbar');if(b&&window.scrollY<10)window.scrollTo({top:b.getBoundingClientRect().top+window.scrollY-110,behavior:'smooth'});}   // H91 들어오면 도구 위치로
+if(document.readyState==='complete')setTimeout(toTool,300);else window.addEventListener('load',function(){setTimeout(toTool,300);});})();</script>
     </div></div></div>
 </div>
 
