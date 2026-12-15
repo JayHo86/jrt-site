@@ -204,3 +204,4 @@ footer .jn-demo{display:block;margin-top:6px;font-size:12px;opacity:.8}
 .jn #jnCad{scroll-margin-top:120px}
 .jn .jn-card .th{height:170px;background:#f2f3f7}.jn .jn-card .th img{max-width:88%;max-height:150px;object-fit:contain;mix-blend-mode:multiply}
 .jn .jn-card.main .th img{mix-blend-mode:normal;max-width:100%;max-height:170px}
+.jn .jn-card .th img[src*="card_grip"],.jn .jn-card .th img[src*="card_cad"]{mix-blend-mode:normal;max-width:100%;max-height:170px}
