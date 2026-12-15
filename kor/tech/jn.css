@@ -190,3 +190,15 @@ footer .jn-demo{display:block;margin-top:6px;font-size:12px;opacity:.8}
 /* H92 직교 도면 안내 */
 .jn .jn-jldnote{font-size:14px;line-height:1.7;color:var(--ink2);background:#f3f6fb;border:1px solid var(--line);padding:10px 14px;margin:0 0 12px}
 .jn .jn-jldnote a{color:#1a4fd6;text-decoration:underline}
+
+/* H95 기술자료 첫 화면: 카드 3장 + 도면 센터, 왼쪽 분류 · 도구 목록 숨김 */
+.jn .jn-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 40px}
+.jn .jn-card{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);background:#fff;padding:0 0 16px;text-decoration:none;color:var(--ink);transition:border-color .15s}
+.jn .jn-card:hover{border-color:#2f6fed}
+.jn .jn-card.main{border-top:3px solid #1a4fd6}
+.jn .jn-card .th{display:flex;align-items:center;justify-content:center;height:130px;background:#eef2f8;margin-bottom:8px}.jn .jn-card .th.dark{background:#0f2147}
+.jn .jn-card b{font-size:19px;padding:0 18px}.jn .jn-card .ds{font-size:14.5px;color:var(--ink2);padding:0 18px}.jn .jn-card .io{font-size:13px;color:var(--muted);padding:0 18px}
+.jn .jn-card .go{margin-top:auto;padding:8px 18px 0;color:#1a4fd6;font-weight:700;font-size:14.5px}
+.jn .jn-tech{display:block}.jn .jn-tech .jn-cats,.jn .jn-tech .jn-lh,.jn .jn-tech a.jn-tool{display:none}
+@media(max-width:860px){.jn .jn-cards{grid-template-columns:1fr}}
+.jn #jnCad{scroll-margin-top:120px}
