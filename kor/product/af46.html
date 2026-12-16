@@ -495,11 +495,11 @@ AIR PORT의 분기 구조로 선택 사용이 가능하며 밑면 AIR PORT(BP) �
     ];
     function btns(k,arr){return arr.map(function(o){var on=s[k]===o[1];return '<button type="button" data-k="'+k+'" data-v="'+o[1]+'"'+(o[2]?' disabled':'')+' class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+o[0]+'</button>';}).join('');}
     $('rows').innerHTML=G.map(function(g){return '<div class="orow'+(s.focus===g.no?' f':'')+'" id="row'+g.no+'"><div class="l"><i>'+g.no+'</i>'+g.l+'</div><div class="o">'+btns(g.k,g.o)+(g.o2?btns('qty',g.o2):'')+'</div><div class="d">'+g.d+'</div></div>';}).join('');
-    var pn=is220?'AF46-220':'AF46'+ser+'A-'+s.bore; pn+=s.bp; if(s.cp)pn+='-CP'; if(s.spr)pn+='-'+s.spr; if(!noSen)pn+='-'+s.sen+qty; if(cab)pn+='-'+cab;
+    var pn=is220?'AF46-220':'AF46'+ser+'A-'+s.bore; pn+=(s.bp?'-'+s.bp:''); if(s.cp)pn+='-CP'; if(s.spr)pn+='-'+s.spr; if(!noSen)pn+='-'+s.sen+qty; if(cab)pn+='-'+cab;
     $('pn').textContent=pn;
     function box(t,c,n){return '<span class="seg"><span class="v '+(t?'on':'off')+'">'+(t||'·')+'</span><span class="c">'+c+'</span>'+(n?'<button type="button" class="n'+(s.focus===n?' f':'')+'" data-go="'+n+'" aria-label="'+n+'번 항목으로 이동">'+n+'</button>':'')+'</span>';}
     var D='<span class="dash">-</span>';
-    $('segs').innerHTML=box('AF46','제품명')+box(ser,'행정',1)+box(is220?'':'A','버전')+D+box(s.bore,'직경',2)+box(s.bp,'배관',3)+D+box(s.cp,'푸셔',4)+D+box(s.spr,'개/폐',5)+D+box(noSen?'':s.sen,'센서',6)+box(qty,'수량',6)+D+box(cab,'선 길이',7);
+    $('segs').innerHTML=box('AF46','제품명')+box(ser,'행정',1)+box(is220?'':'A','버전')+D+box(s.bore,'직경',2)+D+box(s.bp,'배관',3)+D+box(s.cp,'푸셔',4)+D+box(s.spr,'개/폐',5)+D+box(noSen?'':s.sen,'센서',6)+box(qty,'수량',6)+D+box(cab,'선 길이',7);
     var ad=[]; if(s.cp)ad.push('센터 푸셔'); if(!noSen)ad.push((qty?'근접 센서 1개':'근접 센서 2개')+' · 도그 · 브라켓'); if(s.spr)ad.push('스프링 하부 커버'); if(s.bp)ad.push('밑면 배관'); if(!ad.length)ad.push('없음 (기본형)');
     $('added').innerHTML='<span style="color:var(--muted)">추가된 부품</span>'+ad.map(function(a){return '<span class="a">+ '+a+'</span>';}).join('');
     var k=bi<0?1:bi, r=(RANGE[ser]||RANGE[''])[k], st=(STROKE[ser]||STROKE[''])[k];
