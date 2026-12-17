@@ -167,7 +167,7 @@ body:has(#container.simp) .floating-btn,body:has(#container.simp) .floating_amut
 <div id="tab-menu"><div class="inner"><a href="../main/index.html" class="home-btn"><img src="../images/home_btn.svg" alt=""></a><div><span>기술자료</span><ul><li><a href="../about/greeting.html">회사소개</a></li><li><a href="https://www.jrtfa.com/kor/product/products.html">제품 정보</a></li><li><a href="https://www.jrtfa.com/kor/business/korea.html">영업망</a></li><li><a href="https://www.jrtfa.com/kor/data/list.html">PR</a></li><li><a href="https://www.jrtfa.com/kor/support/list.html">지원</a></li><li><a href="https://www.jrtfa.com/kor/contact/inquiry.html">고객센터</a></li><li><a href="https://www.jrtfa.com/kor/recruit/list.html">인재채용</a></li><li class='active'><a href="index.html">기술자료</a></li></ul></div><div><span>직교 + 그리퍼 조합 선정</span><ul><li><a href="index.html">기술자료</a></li><li class='active'><a href="simulator.html">직교 + 그리퍼 조합 선정</a></li><li><a href="simulator.html#grip">그리퍼 추천</a></li></ul></div></div></div>
     </div></div>
     <div class="contents"><div class="section"><div class="inner jn">
-<div class="simbar"><b style="font-size:20px">직교 + 그리퍼 조합 선정</b>
+<div class="simbar"><b id="simTitle" style="font-size:20px">직교 + 그리퍼 조합 선정</b>
 <div class="simsel"><label for="simKind">검토 대상</label><select id="simKind"><option value="">직교 + 그리퍼 조합</option><option value="grip">그리퍼 추천 (AF46)</option></select></div>
 <span class="note" style="margin-left:auto">레이아웃 검토용 · 승인도 아님 · 금액 · 납기는 영업 담당자 문의</span>
 <a class="btn btn-line" id="newWin" href="#" target="_blank" rel="noopener" style="font-size:13px;min-height:36px;padding:0 14px">새 창으로 열기</a></div>
@@ -175,7 +175,7 @@ body:has(#container.simp) .floating-btn,body:has(#container.simp) .floating_amut
 <iframe id="sim" title="직교 + 그리퍼 조합 선정" referrerpolicy="no-referrer"></iframe></div>
 <script>(function(){var u='https://jsho1109.synology.me/jrt-demo/simulator/',f=document.getElementById('sim'),w=document.getElementById('wait'),n=document.getElementById('newWin'),t=document.getElementById('simKind');
 f.addEventListener('load',function(){w.style.display='none';});
-function go(m){var s=u+(m?'?mode='+m:'');t.value=m;n.href=s;w.style.display='';f.src=s;history.replaceState(null,'',m?'#'+m:location.pathname+location.search);}
+function go(m){var s=u+(m?'?mode='+m:'');t.value=m;var T=m?'그리퍼 추천':'직교 + 그리퍼 조합 선정';document.getElementById('simTitle').textContent=T;f.title=T;var h=document.querySelector('#svis h3');if(h)h.textContent=T;n.href=s;w.style.display='';f.src=s;history.replaceState(null,'',m?'#'+m:location.pathname+location.search);}
 t.addEventListener('change',function(){go(t.value);});
 go(location.hash==='#grip'?'grip':'');
 window.addEventListener('hashchange',function(){var m=location.hash==='#grip'?'grip':'';if(m!==t.value)go(m);});   // H95 메뉴에서 그리퍼 추천
