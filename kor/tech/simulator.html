@@ -161,7 +161,7 @@
 #container.tech.simp #svis{height:165px}#container.tech.simp #svis .title{display:none}
 #container.tech.simp .contents .section{padding-top:20px}
 .jn .simbar .simsel{padding:0;margin:0}
-.jn .frame{height:calc(100vh - 172px);min-height:560px}
+.jn .frame{height:calc(100vh - 108px);min-height:560px}
 body:has(#container.simp) .floating-btn,body:has(#container.simp) .floating_amuten{display:none}</style>
     <div id="svis"><div class="inner"><div class="title"><h3>직교 + 그리퍼 조합 선정</h3><h2>기술자료</h2></div>
 <div id="tab-menu"><div class="inner"><a href="../main/index.html" class="home-btn"><img src="../images/home_btn.svg" alt=""></a><div><span>기술자료</span><ul><li><a href="../about/greeting.html">회사소개</a></li><li><a href="https://www.jrtfa.com/kor/product/products.html">제품 정보</a></li><li><a href="https://www.jrtfa.com/kor/business/korea.html">영업망</a></li><li><a href="https://www.jrtfa.com/kor/data/list.html">PR</a></li><li><a href="https://www.jrtfa.com/kor/support/list.html">지원</a></li><li><a href="https://www.jrtfa.com/kor/contact/inquiry.html">고객센터</a></li><li><a href="https://www.jrtfa.com/kor/recruit/list.html">인재채용</a></li><li class='active'><a href="index.html">기술자료</a></li></ul></div><div><span>직교 + 그리퍼 조합 선정</span><ul><li><a href="index.html">기술자료</a></li><li class='active'><a href="simulator.html">직교 + 그리퍼 조합 선정</a></li><li><a href="simulator.html#grip">그리퍼 추천</a></li></ul></div></div></div>
@@ -179,7 +179,7 @@ function go(m){var s=u+(m?'?mode='+m:'');t.value=m;var T=m?'그리퍼 추천':'�
 t.addEventListener('change',function(){go(t.value);});
 go(location.hash==='#grip'?'grip':'');
 window.addEventListener('hashchange',function(){var m=location.hash==='#grip'?'grip':'';if(m!==t.value)go(m);});   // H95 메뉴에서 그리퍼 추천
-function toTool(){var b=document.querySelector('.jn .simbar');if(b&&window.scrollY<10)window.scrollTo({top:b.getBoundingClientRect().top+window.scrollY-110,behavior:'smooth'});}   // H91 들어오면 도구 위치로
+function toTool(){var b=document.querySelector('.jn .simbar');if(b&&window.scrollY<10)window.scrollTo({top:document.querySelector('.jn .frame').getBoundingClientRect().top+window.scrollY-104,behavior:'smooth'});}   // H91 들어오면 도구 위치로
 if(document.readyState==='complete')setTimeout(toTool,300);else window.addEventListener('load',function(){setTimeout(toTool,300);});})();</script>
     </div></div></div>
 </div>
