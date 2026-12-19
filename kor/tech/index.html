@@ -384,6 +384,17 @@ function show(){window.__cadOpen=true;c.hidden=false;setTimeout(function(){c.scr
 document.querySelectorAll('a[href="#jnCad"],a[href$="#jn-cad"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();show();history.replaceState(null,'','#jn-cad');});});
 if(location.hash==='#jn-cad'||location.hash==='#jnCad')show();})();</script>
 <style>#jnCad[hidden]{display:none!important}</style>
+<script>(function(){   // H113 도면 대장(NAS dl.php?list=1)에 등록된 계열은 "품번별 받기"를 자동으로 연다. 새 계열은 대장에 추가하면 여기에도 나타남
+var API='https://jsho1109.synology.me/jrt-demo/cad/dl.php',q=new URLSearchParams(location.search);if(q.get('api'))API=q.get('api');
+fetch(API+'?list=1').then(function(r){return r.json();}).then(function(j){if(!j||j.fmt!=='JRTCAD')return;
+  j.families.forEach(function(f){var id=f.id.toLowerCase();
+    document.querySelectorAll('.jn-srow').forEach(function(r){var k=(r.getAttribute('data-keys')||'').split(' ')[0];if(k!==id)return;var op=r.querySelector('.op');if(!op||op.querySelector('a'))return;
+      op.innerHTML='<a class="opt" href="cad.html?f='+encodeURIComponent(f.id)+(q.get('api')?'&api='+encodeURIComponent(API):'')+'">품번 선택 · 도면</a>';});});
+  var qi=document.getElementById('jnQ');if(qi){var tip=document.createElement('a');tip.id='jnPnGo';tip.style.cssText='display:none;margin-top:6px;font-size:13.5px;font-weight:600;color:#253590';qi.parentNode.appendChild(tip);
+    qi.addEventListener('input',function(){var v=(qi.value||'').trim().toUpperCase(),hit=null;j.families.forEach(function(f){try{if(!hit&&new RegExp(f.pattern).test(v))hit=f;}catch(e){}});
+      tip.style.display=hit?'block':'none';if(hit){tip.textContent=v+' 도면 받기 →';tip.href='cad.html?pn='+encodeURIComponent(v)+(q.get('api')?'&api='+encodeURIComponent(API):'');}});}
+  var n=document.querySelector('.jn-jldnote');if(n&&!n.querySelector('.cadlink')&&j.families.some(function(f){return /^JLD/.test(f.id);}))n.insertAdjacentHTML('beforeend',' <a class="cadlink" href="cad.html?f=JLD85">품번을 이미 알면 품번별 도면 받기 →</a>');
+}).catch(function(){});})();</script>
 </body>
 
 </html>
