@@ -113,8 +113,7 @@
                 <li class="menu jn-menu">
                         <a href="index.html">기술자료</a>
                         <ul class="sub-menu">
-                            <li><a href="simulator.html">직교 + 그리퍼 조합 선정</a></li><li><a href="simulator.html#grip">그리퍼 추천</a></li>
-                            <li><a href="index.html#jn-cad">도면 다운로드 센터</a></li>
+                            <li><a href="index.html">다운로드 센터</a></li><li><a href="simulator.html#grip">그리퍼 선정</a></li><li><a href="simulator.html">직교 선정</a></li>
                         </ul>
                     </li>
 </ul>
@@ -163,23 +162,29 @@
 .jn .simbar .simsel{padding:0;margin:0}
 .jn .frame{height:calc(100vh - 108px);min-height:560px}
 body:has(#container.simp) .floating-btn,body:has(#container.simp) .floating_amuten{display:none}</style>
-    <div id="svis"><div class="inner"><div class="title"><h3>직교 + 그리퍼 조합 선정</h3><h2>기술자료</h2></div>
-<div id="tab-menu"><div class="inner"><a href="../main/index.html" class="home-btn"><img src="../images/home_btn.svg" alt=""></a><div><span>기술자료</span><ul><li><a href="../about/greeting.html">회사소개</a></li><li><a href="https://www.jrtfa.com/kor/product/products.html">제품 정보</a></li><li><a href="https://www.jrtfa.com/kor/business/korea.html">영업망</a></li><li><a href="https://www.jrtfa.com/kor/data/list.html">PR</a></li><li><a href="https://www.jrtfa.com/kor/support/list.html">지원</a></li><li><a href="https://www.jrtfa.com/kor/contact/inquiry.html">고객센터</a></li><li><a href="https://www.jrtfa.com/kor/recruit/list.html">인재채용</a></li><li class='active'><a href="index.html">기술자료</a></li></ul></div><div><span>직교 + 그리퍼 조합 선정</span><ul><li><a href="index.html">기술자료</a></li><li class='active'><a href="simulator.html">직교 + 그리퍼 조합 선정</a></li><li><a href="simulator.html#grip">그리퍼 추천</a></li></ul></div></div></div>
+    <div id="svis"><div class="inner"><div class="title"><h3>직교 선정</h3><h2>기술자료</h2></div>
+<div id="tab-menu"><div class="inner"><a href="../main/index.html" class="home-btn"><img src="../images/home_btn.svg" alt=""></a><div><span>기술자료</span><ul><li><a href="../about/greeting.html">회사소개</a></li><li><a href="https://www.jrtfa.com/kor/product/products.html">제품 정보</a></li><li><a href="https://www.jrtfa.com/kor/business/korea.html">영업망</a></li><li><a href="https://www.jrtfa.com/kor/data/list.html">PR</a></li><li><a href="https://www.jrtfa.com/kor/support/list.html">지원</a></li><li><a href="https://www.jrtfa.com/kor/contact/inquiry.html">고객센터</a></li><li><a href="https://www.jrtfa.com/kor/recruit/list.html">인재채용</a></li><li class='active'><a href="index.html">기술자료</a></li></ul></div><div><span>직교 선정</span><ul><li><a href="index.html">기술자료</a></li><li class='active'><a href="simulator.html">직교 선정</a></li><li><a href="simulator.html#grip">그리퍼 선정</a></li></ul></div></div></div>
     </div></div>
     <div class="contents"><div class="section"><div class="inner jn">
-<div class="simbar"><b id="simTitle" style="font-size:20px">직교 + 그리퍼 조합 선정</b>
-<div class="simsel"><label for="simKind">검토 대상</label><select id="simKind"><option value="">직교 + 그리퍼 조합</option><option value="grip">그리퍼 추천 (AF46)</option></select></div>
-<span class="note" style="margin-left:auto">레이아웃 검토용 · 승인도 아님 · 금액 · 납기는 영업 담당자 문의</span>
-<a class="btn btn-line" id="newWin" href="#" target="_blank" rel="noopener" style="font-size:13px;min-height:36px;padding:0 14px">새 창으로 열기</a></div>
-<div class="frame"><div class="wait" id="wait"><b>시뮬레이터를 불러오는 중입니다</b><span>시뮬레이터는 회사 서버(NAS)에서 실행됩니다. 화면이 계속 나오지 않으면 서버 연결 준비 중입니다.</span></div>
-<iframe id="sim" title="직교 + 그리퍼 조합 선정" referrerpolicy="no-referrer"></iframe></div>
-<script>(function(){var u='https://jsho1109.synology.me/jrt-demo/simulator/',f=document.getElementById('sim'),w=document.getElementById('wait'),n=document.getElementById('newWin'),t=document.getElementById('simKind');
+<div class="simbar"><b id="simTitle" style="font-size:18px;font-weight:600">직교 선정</b>
+<div class="simsel"><label for="simKind">화면</label><select id="simKind"><option value="grip">그리퍼 선정</option><option value="">직교 선정</option></select></div>
+<a class="btn btn-line" style="margin-left:auto;font-size:14px;min-height:34px;padding:0 12px" href="index.html">다운로드 센터</a>
+<a class="btn btn-line" id="newWin" href="#" target="_blank" rel="noopener" style="font-size:14px;min-height:34px;padding:0 12px">새 창으로 열기</a></div>
+<div class="frame"><div class="wait" id="wait"><b>화면을 불러오는 중입니다</b><span>계속 나오지 않으면 잠시 후 다시 시도해 주십시오.</span></div>
+<iframe id="sim" title="직교 선정" referrerpolicy="no-referrer"></iframe></div>
+<script src="cfg.js"></script>
+<script>(function(){var O=window.JRT_ORIGIN,u=window.JRT_SIM_URL,$=function(i){return document.getElementById(i);},f=$('sim'),w=$('wait'),n=$('newWin'),t=$('simKind'),cur=null;
+// 주소 뒤 이름으로 화면을 고른다: 없음 = 직교 선정, #grip = 그리퍼 선정, #product=제품 = 옵션과 도면(제품 자료에 등록된 것 모두)
+function read(){var h=location.hash,m=/^#product=([\w-]+)$/.exec(h);return h==='#grip'?['grip','?mode=grip','그리퍼 선정']:m?['product','?mode=product&p='+m[1],m[1]+' 옵션 선택']:['','','직교 선정'];}
+function name(k,T){t.value=k;if(k==='product')t.selectedIndex=-1;$('simTitle').textContent=T;f.title=T;document.title=T+' | 주강로보테크';var h=document.querySelector('#svis h3');if(h)h.textContent=T;}
+function go(){var r=read(),s=u+r[1];if(s===cur)return;cur=s;name(r[0],r[2]);n.href=s;w.style.display='';f.contentWindow?f.contentWindow.location.replace(s):f.src=s;}
 f.addEventListener('load',function(){w.style.display='none';});
-function go(m){var s=u+(m?'?mode='+m:'');t.value=m;var T=m?'그리퍼 추천':'직교 + 그리퍼 조합 선정';document.getElementById('simTitle').textContent=T;f.title=T;var h=document.querySelector('#svis h3');if(h)h.textContent=T;n.href=s;w.style.display='';f.src=s;history.replaceState(null,'',m?'#'+m:location.pathname+location.search);}
-t.addEventListener('change',function(){go(t.value);});
-go(location.hash==='#grip'?'grip':'');
-window.addEventListener('hashchange',function(){var m=location.hash==='#grip'?'grip':'';if(m!==t.value)go(m);});   // H95 메뉴에서 그리퍼 추천
-function toTool(){var b=document.querySelector('.jn .simbar');if(b&&window.scrollY<10)window.scrollTo({top:document.querySelector('.jn .frame').getBoundingClientRect().top+window.scrollY-104,behavior:'smooth'});}   // H91 들어오면 도구 위치로
+t.addEventListener('change',function(){location.hash=t.value;if(!t.value)go();});
+window.addEventListener('hashchange',go);
+// 그리퍼 선정에서 직교로, 직교에서 그리퍼로 넘어가면 제목과 주소도 맞춘다
+window.addEventListener('message',function(e){if(e.origin!==O||e.source!==f.contentWindow||!e.data||!e.data.jrtSim)return;var g=e.data.jrtSim==='grip';if((g?'grip':'')===read()[0]&&!e.data.from)return;history.replaceState(null,'',g?'#grip':location.pathname+location.search);cur=null;name(g?'grip':'',g?'그리퍼 선정':'직교 선정');});
+go();
+function toTool(){if(window.scrollY<10)window.scrollTo({top:document.querySelector('.jn .frame').getBoundingClientRect().top+window.scrollY-104,behavior:'smooth'});}   // H91 들어오면 도구 위치로
 if(document.readyState==='complete')setTimeout(toTool,300);else window.addEventListener('load',function(){setTimeout(toTool,300);});})();</script>
     </div></div></div>
 </div>

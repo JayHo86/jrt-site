@@ -1,0 +1,19 @@
+{
+ "fmt": "JRTSITE",
+ "note": "홈페이지에서 켜고 끄는 값. true = 켬, false = 끔. 파일을 저장하면 다음 접속부터 바뀐다",
+ "set": {
+  "quote": false,
+  "contact": "https://www.jrtfa.com/kor/contact/inquiry.html",
+  "popup": {"on": false, "id": "p1", "title": "", "text": "", "link": "", "from": "", "to": ""}
+ },
+ "text": {
+  "center": "다운로드 센터",
+  "find": "모델명 또는 품번 검색 (예: AF46)",
+  "grip": ["그리퍼 선정", "이송 동작, 워크 중량, 파지 길이 기준 모델 선정"],
+  "axis": ["직교 선정", "이송 거리, 목표 CT 기준 주행부 조합 선정"],
+  "cats": "제품 분류",
+  "prep": "준비 중",
+  "pn": "옵션 선택",
+  "none": "검색 결과가 없습니다. 제품 분류를 확인하거나 고객센터로 문의해 주십시오."
+ }
+}

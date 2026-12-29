@@ -113,8 +113,7 @@
                 <li class="menu jn-menu">
                         <a href="index.html">기술자료</a>
                         <ul class="sub-menu">
-                            <li><a href="simulator.html">직교 + 그리퍼 조합 선정</a></li><li><a href="simulator.html#grip">그리퍼 추천</a></li>
-                            <li><a href="index.html#jn-cad">도면 다운로드 센터</a></li>
+                            <li><a href="index.html">다운로드 센터</a></li><li><a href="simulator.html#grip">그리퍼 선정</a></li><li><a href="simulator.html">직교 선정</a></li>
                         </ul>
                     </li>
 </ul>
@@ -163,47 +162,50 @@
 .jn .simbar .simsel{padding:0;margin:0}
 .jn .frame{height:calc(100vh - 108px);min-height:560px}
 body:has(#container.simp) .floating-btn,body:has(#container.simp) .floating_amuten{display:none}</style>
-    <div id="svis"><div class="inner"><div class="title"><h3>품번별 도면 받기</h3><h2>기술자료</h2></div>
-<div id="tab-menu"><div class="inner"><a href="../main/index.html" class="home-btn"><img src="../images/home_btn.svg" alt=""></a><div><span>기술자료</span><ul><li><a href="../about/greeting.html">회사소개</a></li><li><a href="https://www.jrtfa.com/kor/product/products.html">제품 정보</a></li><li><a href="https://www.jrtfa.com/kor/business/korea.html">영업망</a></li><li><a href="https://www.jrtfa.com/kor/data/list.html">PR</a></li><li><a href="https://www.jrtfa.com/kor/support/list.html">지원</a></li><li><a href="https://www.jrtfa.com/kor/contact/inquiry.html">고객센터</a></li><li><a href="https://www.jrtfa.com/kor/recruit/list.html">인재채용</a></li><li class='active'><a href="index.html">기술자료</a></li></ul></div><div><span>품번별 도면 받기</span><ul><li><a href="index.html">기술자료</a></li><li><a href="simulator.html">직교 + 그리퍼 조합 선정</a></li><li><a href="simulator.html#grip">그리퍼 추천</a></li><li class='active'><a href="cad.html">품번별 도면 받기</a></li></ul></div></div></div>
+    <div id="svis"><div class="inner"><div class="title"><h3>품번별 도면 다운로드</h3><h2>기술자료</h2></div>
+<div id="tab-menu"><div class="inner"><a href="../main/index.html" class="home-btn"><img src="../images/home_btn.svg" alt=""></a><div><span>기술자료</span><ul><li><a href="../about/greeting.html">회사소개</a></li><li><a href="https://www.jrtfa.com/kor/product/products.html">제품 정보</a></li><li><a href="https://www.jrtfa.com/kor/business/korea.html">영업망</a></li><li><a href="https://www.jrtfa.com/kor/data/list.html">PR</a></li><li><a href="https://www.jrtfa.com/kor/support/list.html">지원</a></li><li><a href="https://www.jrtfa.com/kor/contact/inquiry.html">고객센터</a></li><li><a href="https://www.jrtfa.com/kor/recruit/list.html">인재채용</a></li><li class='active'><a href="index.html">기술자료</a></li></ul></div><div><span>품번별 도면 다운로드</span><ul><li><a href="index.html">기술자료</a></li><li><a href="simulator.html">직교 선정</a></li><li><a href="simulator.html#grip">그리퍼 선정</a></li><li class='active'><a href="cad.html">품번별 도면 다운로드</a></li></ul></div></div></div>
     </div></div>
     <div class="contents"><div class="section"><div class="inner jn">
 <style>
 .cadg{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:28px;margin-top:8px}
-.cadg h3{font-size:18px;margin:0 0 6px;color:#16214f}
-.cadf{border:1px solid #e3e5ea;border-radius:8px;padding:18px 20px;background:#fff}
+.cadg h3{font-size:18px;margin:0 0 6px;color:#222}
+.cadf{border:1px solid #e3e5ea;border-radius:3px;padding:18px 20px;background:#fff}
 .cadf label{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:10px;margin:8px 0;font-size:14px;color:#44464c}
-.cadf label[hidden]{display:none}.cadf select{height:36px;border:1px solid #cfd3da;border-radius:6px;padding:0 8px;font-size:14px;background:#fff}
+.cadf label[hidden]{display:none}.cadf select{height:36px;border:1px solid #cfd3da;border-radius:3px;padding:0 8px;font-size:14px;background:#fff}
 .cadfam{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
-.cadfam button{border:1px solid #cfd3da;background:#fff;border-radius:18px;padding:6px 14px;font-size:14px;cursor:pointer}
-.cadfam button[aria-pressed=true]{background:#253590;color:#fff;border-color:#253590}
-.cadr{border:1px solid #e3e5ea;border-radius:8px;padding:20px 22px;background:#f5f6f9}
-.cadpn{font:600 22px "IBM Plex Mono",monospace;color:#16214f;letter-spacing:.5px;word-break:break-all;margin:4px 0 12px}
+.cadfam button{border:1px solid #cfd3da;background:#fff;border-radius:3px;padding:6px 14px;font-size:14px;cursor:pointer}
+.cadfam button[aria-pressed=true]{background:#2f66c4;color:#fff;border-color:#2f66c4}
+.cadr{border:1px solid #e3e5ea;border-radius:3px;padding:20px 22px;background:#fff}
+.cadpn{font:600 22px inherit;color:#222;word-break:break-all;margin:4px 0 12px}
 .cadst{font-size:14px;margin:6px 0 14px;color:#44464c}.cadst.bad{color:#b3261e}.cadst.ok{color:#1a6b3c}
-.cadb{display:flex;gap:10px;flex-wrap:wrap}.cadb a{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:6px;background:#253590;color:#fff;font-weight:600;text-decoration:none}
-.cadb a[hidden]{display:none}.cadb a.off{background:#c8ccd4;pointer-events:none}.cadb a.line{background:#fff;color:#253590;border:1px solid #253590}
-.cadn{font-size:12.5px;color:#8a8d93;margin-top:14px;line-height:1.6}
+.cadb{display:flex;gap:10px;flex-wrap:wrap}.cadf,.cadf select,.cadq input,.cadq button,.cadfam button{font-family:inherit}.cadb a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;font-size:14px;border-radius:3px;background:#2f66c4;color:#fff;font-weight:600;text-decoration:none}
+.cadb a[hidden]{display:none}.cadb a.off{background:#c8ccd4;pointer-events:none}.cadb a.line{background:#fff;color:#2f66c4;border:1px solid #2f66c4}
+.cadn{font-size:13px;color:#666;margin-top:14px;line-height:1.6}
 @media (max-width:860px){.cadg{grid-template-columns:1fr}}
 </style>
-<div class="simbar"><b style="font-size:20px">품번별 도면 받기</b><span class="note" style="margin-left:auto">옵션을 고르면 그 품번 이름으로 2D DXF · 3D STEP을 받습니다</span></div>
-<div class="cadq" style="display:flex;gap:8px;align-items:center;margin:6px 0 4px;flex-wrap:wrap"><label for="cadIn" style="font-size:14px;color:#44464c">품번을 알면 바로 입력</label><input id="cadIn" placeholder="예: JLD85-10-R-C-300-PH3-2-L-G" style="height:36px;min-width:300px;border:1px solid #cfd3da;border-radius:6px;padding:0 10px;font:500 14px 'IBM Plex Mono',monospace"><button type="button" id="cadGo" style="height:36px;padding:0 14px;border:1px solid #253590;background:#fff;color:#253590;border-radius:6px;cursor:pointer">찾기</button><span id="cadInMsg" class="cadst bad" style="margin:0"></span></div>
+<div class="simbar"><b style="font-size:20px">품번별 도면 다운로드</b><span class="note" style="margin-left:auto">2D DXF, 3D STEP</span></div>
+<div class="cadq" style="display:flex;gap:8px;align-items:center;margin:6px 0 4px;flex-wrap:wrap"><label for="cadIn" style="font-size:14px;color:#44464c">품번 입력</label><input id="cadIn" placeholder="예: JLD85-10-R-C-300-PH3-2-L-G" style="height:36px;min-width:300px;border:1px solid #cfd3da;border-radius:3px;padding:0 10px;font:500 14px 'IBM Plex Mono',monospace"><button type="button" id="cadGo" style="height:36px;padding:0 14px;border:1px solid #2f66c4;background:#fff;color:#2f66c4;border-radius:3px;cursor:pointer">찾기</button><span id="cadInMsg" class="cadst bad" style="margin:0"></span></div>
 <div class="cadfam" id="cadFam" role="group" aria-label="제품 계열"><span class="cadn" style="margin:0">제품 계열을 불러오는 중입니다</span></div>
 <div class="cadg"><div class="cadf" id="cadForm" aria-live="polite"></div>
 <div class="cadr"><h3>품번</h3><div class="cadpn" id="cadPn">-</div><div class="cadst" id="cadSt"></div>
-<div class="cadb"><a id="cadStep" class="off" href="#">3D STEP 받기</a><a id="cadDxf" class="off" href="#">2D DXF 받기</a><a id="cadMore" class="line" href="#" hidden>제품 상세 보기</a></div>
-<p class="cadn">형상 도면은 레이아웃 검토용입니다. 품번 해석은 참고용이며 주문 확정은 영업 담당 확인으로 진행됩니다. 준비되지 않은 품번은 영업 담당에게 요청해 주세요.</p></div></div>
+<div class="cadb"><a id="cadStep" class="off" href="#">3D STEP 다운로드</a><a id="cadDxf" class="off" href="#">2D DXF 다운로드</a><a id="cadMore" class="line" href="#" hidden>제품 상세 보기</a></div>
+<p class="cadn">레이아웃 검토용 도면입니다. 주문 품번은 영업 담당과 확인해 주십시오.</p></div></div>
+<script src="cfg.js"></script>
 <script>(function(){
-var q=new URLSearchParams(location.search),API=q.get('api')||'https://jsho1109.synology.me/jrt-demo/cad/dl.php',REG=null,F=null,V={};
+var q=new URLSearchParams(location.search),API=window.JRT_CAD_URL,REG=null,F=null,V={};
 var $=function(i){return document.getElementById(i)};
 function when(w,v){for(var k in w){var c=w[k],x=v[k]||'';if(c==='empty'){if(x)return false;}else if(c==='!empty'){if(!x)return false;}else if(c.charAt(0)==='!'){if(x===c.slice(1))return false;}else if(x!==c)return false;}return true;}
 function fill(t,v){t=t.replace(/\[([^\]]*)\]/g,function(a,b){var ok=true;b.replace(/\{(\w+)\}/g,function(x,n){if(!v[n])ok=false;});return ok?b:'';});return t.replace(/\{(\w+)\}/g,function(a,n){return v[n]||'';});}
 function judge(pn){var m;try{m=new RegExp(F.pattern).exec(pn);}catch(e){return '품번 규칙을 읽을 수 없습니다';}if(!m)return '품번 형식이 맞지 않습니다';var v={pn:pn},g=m.groups||{};for(var k in g)v[k]=g[k]||'';
   for(var i=0;i<(F.rules||[]).length;i++)if(when(F.rules[i].when,v))return F.rules[i].msg;
-  for(var k2 in F.ready||{})if(F.ready[k2].indexOf(v[k2]||'')<0)return fill((F.notReadyMsg||{})[k2]||'이 품번의 도면은 준비 중입니다. 영업 담당에게 요청해 주세요.',v);return '';}
-function goIn(){var v=$('cadIn').value;$('cadInMsg').textContent='';if(!REG)return;if(!fromPn(v))$('cadInMsg').textContent='등록된 품번 규칙과 맞지 않습니다. 계열을 고른 뒤 옵션으로 만들어 보세요.';}
+  for(var k2 in F.ready||{})if(F.ready[k2].indexOf(v[k2]||'')<0)return fill((F.notReadyMsg||{})[k2]||'도면 준비 중입니다. 영업 담당에게 문의해 주십시오.',v);return '';}
+var FR={AF46:[{f:'step',when:{bp:'!empty'},msg:'하면 배관(BP) 3D 형상은 준비 중입니다. 치수는 2D 도면에 있습니다.'},{f:'step',when:{cp:'empty'},msg:'센터 푸셔 미포함 3D 형상은 준비 중입니다.'},{f:'step',when:{ps:'-PS1'},msg:'센서 1개 3D 형상은 준비 중입니다.'}]};   // H121 형식별 준비(대장 fmtRules가 있으면 그것을 씀)
+function fmtNo(pn,f){var m=new RegExp(F.pattern).exec(pn),v={},g=m&&m.groups||{};for(var k in g)v[k]=g[k]||'';var L=F.fmtRules||FR[F.id]||[];for(var i=0;i<L.length;i++)if(L[i].f===f&&when(L[i].when,v))return L[i].msg;return '';}
+function goIn(){var v=$('cadIn').value;$('cadInMsg').textContent='';if(!REG)return;if(!fromPn(v))$('cadInMsg').textContent='등록된 품번 규칙과 맞지 않습니다. 제품 계열과 옵션을 선택해 주십시오.';}
 function famBtns(){var h='';REG.families.forEach(function(f){h+='<button type="button" data-id="'+f.id+'" aria-pressed="'+(F&&F.id===f.id)+'">'+f.title+'</button>';});$('cadFam').innerHTML=h;
   $('cadFam').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.id);});});}
 function pick(id){F=REG.families.filter(function(f){return f.id===id;})[0]||REG.families[0];V={};(F.options||[]).forEach(function(o){V[o.key]=o.d!=null?o.d:o.values[0][0];});
-  history.replaceState(null,'','?f='+F.id+(q.get('api')?'&api='+encodeURIComponent(q.get('api')):''));famBtns();form();upd();}
+  history.replaceState(null,'','?f='+F.id);famBtns();form();upd();}
 function form(){var h='';(F.options||[]).forEach(function(o){h+='<label data-k="'+o.key+'"><span>'+o.label+'</span><select data-k="'+o.key+'">'+o.values.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>';}).join('')+'</select></label>';});
   $('cadForm').innerHTML='<h3>'+F.title+'</h3>'+h;$('cadForm').querySelectorAll('select').forEach(function(s){s.value=V[s.dataset.k];s.addEventListener('change',function(){V[s.dataset.k]=s.value;upd();});});}
 function upd(){(F.options||[]).forEach(function(o){var l=$('cadForm').querySelector('label[data-k="'+o.key+'"]'),on=!o.showIf||when(o.showIf,V);l.hidden=!on;});
@@ -214,13 +216,13 @@ function upd(){(F.options||[]).forEach(function(o){var l=$('cadForm').querySelec
   st.textContent='도면 확인 중';st.className='cadst';a.className=b.className='off';
   fetch(API+'?check=1&pn='+encodeURIComponent(pn)).then(function(r){return r.json();}).then(function(j){if($('cadPn').textContent!==pn)return;
     if(!j.ok){st.textContent=j.msg;st.className='cadst bad';return;}
-    st.textContent='받을 수 있습니다'+(j.note?' · '+j.note:'');st.className='cadst ok';
-    a.href=API+'?f=step&pn='+encodeURIComponent(pn);b.href=API+'?f=dxf&pn='+encodeURIComponent(pn);a.className=j.formats.step?'':'off';b.className=j.formats.dxf?'':'off';
-    if(!j.formats.step||!j.formats.dxf)st.textContent+=' (원본 일부 준비 중)';}).catch(function(){st.textContent='도면 서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.';st.className='cadst bad';});}
+    st.textContent='다운로드 가능'+(j.note?' · '+j.note:'');st.className='cadst ok';
+    a.href=API+'?f=step&pn='+encodeURIComponent(pn);b.href=API+'?f=dxf&pn='+encodeURIComponent(pn);var n3=fmtNo(pn,'step'),n2=fmtNo(pn,'dxf');a.className=j.formats.step&&!n3?'':'off';b.className=j.formats.dxf&&!n2?'':'off';if(n3)a.removeAttribute('href');if(n2)b.removeAttribute('href');if(n3||n2){st.textContent=(n3&&n2?'':(n3?'2D DXF':'3D STEP')+'만 다운로드 가능합니다. ')+(n3||n2);}
+    if(!(n3||n2)&&(!j.formats.step||!j.formats.dxf))st.textContent+=' (원본 일부 준비 중)';}).catch(function(){st.textContent='도면 서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주십시오.';st.className='cadst bad';});}
 function fromPn(pn){pn=(pn||'').trim().toUpperCase();for(var i=0;i<REG.families.length;i++){var f=REG.families[i],m;try{m=new RegExp(f.pattern).exec(pn);}catch(e){continue;}if(!m)continue;
   pick(f.id);var g=m.groups||{};(f.options||[]).forEach(function(o){if(!(o.key in g))return;var x=g[o.key]||'';var vs=o.values.map(function(v){return v[0];});if(vs.indexOf(x)<0&&vs.indexOf('-'+x)>=0)x='-'+x;if(vs.indexOf(x)>=0)V[o.key]=x;});form();upd();return true;}return false;}
 $('cadGo').addEventListener('click',goIn);$('cadIn').addEventListener('keydown',function(e){if(e.key==='Enter')goIn();});
-fetch(API+'?list=1').then(function(r){return r.json();}).then(function(j){if(!j||j.fmt!=='JRTCAD')throw 0;REG=j;if(!(q.get('pn')&&fromPn(q.get('pn'))))pick(q.get('f'));}).catch(function(){$('cadFam').innerHTML='<span class="cadst bad">도면 대장을 불러오지 못했습니다. 회사 서버(NAS) 연결을 확인해 주세요.</span>';});
+fetch(API+'?list=1').then(function(r){return r.json();}).then(function(j){if(!j||j.fmt!=='JRTCAD')throw 0;REG=j;if(!(q.get('pn')&&fromPn(q.get('pn'))))pick(q.get('f'));}).catch(function(){$('cadFam').innerHTML='<span class="cadst bad">도면 목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주십시오.</span>';});
 })();</script>
 </div></div></div>
 </div>

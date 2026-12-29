@@ -29,6 +29,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../tech/jn.css">
+    <link rel="stylesheet" href="../tech/jc.css">
     <title>주강로보테크</title>
 <style>#jn-config .zone[hidden]{display:none!important}#jn-config .gv2{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}#jn-config .gv2 figure{position:relative;margin:0;background:#f2f3f6}#jn-config .gv2 img{display:block;width:100%;height:auto;aspect-ratio:1}#jn-config .gv2 svg{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:1}#jn-config .gv2 line{stroke:#1a4fd6;stroke-width:.5}#jn-config .gv2 circle,#jn-config .gv2 rect{fill:#1a4fd6}#jn-config .gv2 text{fill:#fff;font-size:4.6px;font-weight:600;text-anchor:middle}#jn-config .gv2 figcaption{text-align:center;font-size:13px;color:#3a4250;padding:4px 0 10px}#jn-config .gvn{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;padding:10px 14px 0;font-size:12px;color:#6b7380}#jn-config .gvn b{font:600 14px 'IBM Plex Mono',monospace;color:#0b1220}@media(max-width:560px){#jn-config .gv2{grid-template-columns:1fr}}
 </style>
@@ -115,8 +116,7 @@
                 <li class="menu jn-menu">
                         <a href="../tech/index.html">기술자료</a>
                         <ul class="sub-menu">
-                            <li><a href="../tech/simulator.html">직교 + 그리퍼 조합 선정</a></li><li><a href="../tech/simulator.html#grip">그리퍼 추천</a></li>
-                            <li><a href="../tech/index.html#jn-cad">도면 다운로드 센터</a></li>
+                            <li><a href="../tech/index.html">다운로드 센터</a></li><li><a href="../tech/simulator.html#grip">그리퍼 선정</a></li><li><a href="../tech/simulator.html">직교 선정</a></li>
                         </ul>
                     </li>
 </ul>
@@ -226,7 +226,7 @@
                                         <td>
                                             <ul>
                                                 <li>테이퍼 슬라이딩 방식에 의한 견고한 면압 구동 방식</li><li>
-AIR PORT의 분기 구조로 선택 사용이 가능하며 밑면 AIR PORT(BP) 사용시 SSU 등에 적절한 조합이 가능</li><li>
+AIR PORT의 분기 구조로 선택 사용이 가능하며 하면 AIR PORT(BP) 사용시 SSU 등에 적절한 조합이 가능</li><li>
 개폐 검출용 근접스위치 부착 가능합니다.</li><li>
 원형 몸체 구조로 대상물의 중심 기준 작업에 효과적</li>                                            </ul>
                                         </td>
@@ -235,7 +235,7 @@ AIR PORT의 분기 구조로 선택 사용이 가능하며 밑면 AIR PORT(BP) �
                         </table>
                         <ul class="btn-wrap" style="row-gap:10px">
 <li>
-                                <a href="#jn-config" class="btn_download jn-go">옵션 선택 · 도면 받기<svg width="18" height="16" viewBox="0 0 18 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 2v10M4 8l5 5 5-5" stroke="#fff" stroke-width="2" fill="none"/></svg></a>
+                                <a href="#jn-config" class="btn_download jn-go">옵션 선택 및 도면 다운로드<svg width="18" height="16" viewBox="0 0 18 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 2v10M4 8l5 5 5-5" stroke="#fff" stroke-width="2" fill="none"/></svg></a>
                             </li>
 
                                                                     <li>
@@ -290,45 +290,9 @@ AIR PORT의 분기 구조로 선택 사용이 가능하며 밑면 AIR PORT(BP) �
                                 <div class="info">
                                     <p style="text-align:center;"><img src="../../upload/17429463286201.jpg"><br>&nbsp;</p>                                </div>
                             </div>
-                                    <section class="jn jn-config" id="jn-config" aria-label="옵션 선택 · 도면 받기">
-  <div class="jn-head"><div><span class="eb">OPTION · CAD</span><h2>옵션 선택 · 도면 받기<span class="new">NEW</span></h2></div><span class="sub">사양을 알면 "사양 선택", 워크 조건만 알면 "추천 받기"에서 그리퍼를 고르고 그 품번 이름으로 도면을 받습니다</span></div>
-  <div class="gtabs" role="tablist" aria-label="그리퍼 고르는 방법"><button type="button" role="tab" aria-selected="true" data-gt="cfg">사양 선택</button><button type="button" role="tab" aria-selected="false" data-gt="rec">추천 받기</button></div>
-  <div class="zone" id="gt_rec" hidden>
-    <p class="note" style="margin:0 0 10px">워크 질량 · 형상 · 치수를 넣으면 AF46 그리퍼를 추천하고, 추천 품번으로 3D · 2D 도면을 받을 수 있습니다. 일반 이송 조건 기준이며 레이아웃 검토용입니다.</p>
-    <iframe id="gsim" title="그리퍼 추천" style="width:100%;height:1150px;border:1px solid var(--line);background:#fff;display:block"></iframe>
-  </div>
-  <div class="zone" id="gt_cfg">
-    <section class="card" aria-label="품번 구성" style="overflow:hidden">
-      <div class="code-h"><b style="font-size:13px">품번 구성</b><span style="font-size:12px;color:var(--muted)">번호를 누르면 아래 항목으로 · 회색 칸 = 무기호(표준)</span></div>
-      <div class="code-b"><div class="segs" id="segs"></div><div class="pn"><b id="pn"></b><button class="btn btn-line" id="copy" type="button" style="font-size:13px;padding:0 14px">품번 복사</button></div></div>
-    </section>
-    <div class="two">
-      <section class="card opt" aria-label="옵션 선택">
-        <div class="ohead"><span>항목</span><span>선택</span><span>설명</span></div>
-        <div id="rows"></div>
-        <div class="note" style="padding:12px 14px;background:#fafbfc">품번 해석은 참고용 안내입니다. 일부 옵션은 적용할 수 없는 모델이 있으며, 주문 확정은 영업 담당자 확인으로 진행합니다. 센서 칸의 PS는 센서 명칭 자리이며 실제 기호는 센서 사양을 따릅니다.</div>
-      </section>
-      <section class="side" aria-label="미리보기와 받기">
-        <div class="card" style="overflow:hidden">
-          <div class="vbar"><span style="font-weight:700;margin-right:auto">형상 미리보기 (닫힌 상태)</span></div>
-          <div class="gv2"><figure><img id="gimg" src="img/af46/v2_t_cp1_s2_side_std.jpg" alt="선택한 옵션의 AF46을 위에서 본 모습"><svg id="gl_t" viewBox="0 0 100 100" aria-hidden="true"></svg><figcaption>위에서 본 모습</figcaption></figure><figure><img id="gimb" src="img/af46/v2_b_cp1_s2_side_std.jpg" alt="선택한 옵션의 AF46을 밑에서 본 모습"><svg id="gl_b" viewBox="0 0 100 100" aria-hidden="true"></svg><figcaption>밑에서 본 모습</figcaption></figure></div>
-          <div class="gvn"><b id="gpn"></b><span>AF46A-40 형상 기준 그림이며 직경에 따라 크기와 세부 모양이 다릅니다</span></div>
-          <div class="added" id="added"></div>
-        </div>
-        <div class="card kv" id="kv"></div>
-        <div class="card">
-          <div class="dl-h">도면 받기</div>
-          <div class="dl" id="dl"></div>
-          <div style="display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line);flex-wrap:wrap">
-            <button class="btn btn-blue" type="button" id="dlBtn">3D STEP 받기</button>
-            <button class="btn btn-blue" type="button" id="dlBtn2">2D DXF 받기</button>
-            <a class="btn btn-ink" href="../tech/simulator.html">이 그리퍼로 직교 조합 검토 →</a>
-          </div>
-          <p class="note" id="dlMsg" style="padding:0 14px 12px">파일 이름이 선택한 품번으로 나갑니다. 시연 범위: AF46 표준 · SN · SS, 30 ~ 95, NO · NC 제외. PDF는 준비 중입니다.</p>
-        </div>
-      </section>
-    </div>
-  </div>
+                                    <section class="jc af46go" id="jn-config" aria-label="옵션 선택 및 도면 다운로드"><h2 class="s">옵션 선택 및 도면 다운로드</h2>
+  <div class="tools"><a class="tool" href="../tech/simulator.html#product=AF46"><img src="../tech/img/sel_cad.jpg" alt=""><div><h2>옵션 선택</h2><p>실린더 크기, 배관 포트, 센터 푸셔, 센서</p><span class="go">바로가기</span></div></a>
+  <a class="tool" href="../tech/simulator.html#grip"><img src="../tech/img/sel_grip.jpg" alt=""><div><h2>그리퍼 선정</h2><p>이송 동작, 워크 중량, 파지 길이 기준 모델 선정</p><span class="go">바로가기</span></div></a></div>
 </section>
 
 </div>
@@ -473,85 +437,6 @@ AIR PORT의 분기 구조로 선택 사용이 가능하며 밑면 AIR PORT(BP) �
   document.addEventListener('submit', stop, true);
   document.addEventListener('click', function(e){ if (e.target.closest('.jform_btn')) stop(e); }, true);
 })();
-</script>
-<script>window.JRT_SIM_URL='https://jsho1109.synology.me/jrt-demo/simulator/';window.JRT_CAD_URL='https://jsho1109.synology.me/jrt-demo/cad/dl.php';</script>
-<script>
-(function(){
-  var BORES=['30','40','55','75','95','125','160','220'];
-  var RANGE={'':[8,12,16,20,26,32,50,60],SN:[10,15,20,24,31,39,58,null],SS:[4,6,8,10,12,16,20,null]};
-  var STROKE={'':[4,6,8,10,13,16,25,30],SN:[5,7.5,10,12,15.5,19.5,29,null],SS:[2,3,4,5,6,8,10,null]};
-  var MASS=[0.24,0.43,0.75,1.30,2.05,4.07,10.85,22.96];
-  var s={ser:'',bore:'40',bp:'',cp:'CP',spr:'',sen:'PS',qty:'',cab:'3M',focus:0};
-  var GRP={ser:1,bore:2,bp:3,cp:4,spr:5,sen:6,qty:6,cab:7};
-  function $(i){return document.getElementById(i);}
-  function set(k,v){ s[k]=v; if(k==='bore'&&v==='220')s.ser=''; if(k==='sen'&&v===''){s.cab='';s.qty='';} s.focus=GRP[k]; render(); }
-  function render(){
-    var is220=s.bore==='220', ser=is220?'':s.ser, noSen=s.sen==='', bi=BORES.indexOf(s.bore);
-    var qty=noSen?'':s.qty, cab=noSen?'':s.cab;
-    var G=[
-      {no:1,k:'ser',l:'행정 확대 옵션',o:[['표준',''],['SN','SN',is220],['SS','SS',is220]],d:ser==='SN'?'SN: 외형 같음, 행정 확대':ser==='SS'?'SS: 외형 같음, 행정 축소 / 파지력 확대':'무기호: 표준'+(is220?' (220은 표준형만)':'')},
-      {no:2,k:'bore',l:'실린더 직경',o:BORES.map(function(b){return [b,b];}),d:'AF46-'+s.bore+' · 크기에 따라 파지력과 최대 치구 길이가 정해짐'},
-      {no:3,k:'bp',l:'배관 접속구',o:[['표준',''],['BP 밑면','BP']],d:s.bp?'BP: 밑면 배관 접속구':'무기호: 측면 배관(표준)'},
-      {no:4,k:'cp',l:'센터 푸셔',o:[['표준',''],['CP','CP']],d:s.cp?'CP: 센터 푸셔 추가':'무기호: 표준(푸셔 없음)'},
-      {no:5,k:'spr',l:'상시 개 / 폐',o:[['없음',''],['NO','NO'],['NC','NC']],d:s.spr==='NO'?'NO: 스프링 상시 열림 · 하부 커버 길어짐':s.spr==='NC'?'NC: 스프링 상시 닫힘 · 하부 커버 길어짐':'무기호: 복동 공압만'},
-      {no:6,k:'sen',l:'센서 명칭 · 수량',o:[['없음',''],['PS','PS']],o2:[['2개','',noSen],['1개','1',noSen]],d:noSen?'무기호: 센서와 관련 부품 미제공':(s.qty?'센서 1개':'센서 2개 (JAW에 맞춘 1세트)')},
-      {no:7,k:'cab',l:'센서선 길이',o:[['1 m','',noSen],['3M','3M',noSen]],d:noSen?'센서를 고르면 선택 가능':(s.cab?'3M: 3 m':'무기호: 1 m')}
-    ];
-    function btns(k,arr){return arr.map(function(o){var on=s[k]===o[1];return '<button type="button" data-k="'+k+'" data-v="'+o[1]+'"'+(o[2]?' disabled':'')+' class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+o[0]+'</button>';}).join('');}
-    $('rows').innerHTML=G.map(function(g){return '<div class="orow'+(s.focus===g.no?' f':'')+'" id="row'+g.no+'"><div class="l"><i>'+g.no+'</i>'+g.l+'</div><div class="o">'+btns(g.k,g.o)+(g.o2?btns('qty',g.o2):'')+'</div><div class="d">'+g.d+'</div></div>';}).join('');
-    var pn=is220?'AF46-220':'AF46'+ser+'A-'+s.bore; pn+=(s.bp?'-'+s.bp:''); if(s.cp)pn+='-CP'; if(s.spr)pn+='-'+s.spr; if(!noSen)pn+='-'+s.sen+qty; if(cab)pn+='-'+cab;
-    $('pn').textContent=pn;
-    function box(t,c,n){return '<span class="seg"><span class="v '+(t?'on':'off')+'">'+(t||'·')+'</span><span class="c">'+c+'</span>'+(n?'<button type="button" class="n'+(s.focus===n?' f':'')+'" data-go="'+n+'" aria-label="'+n+'번 항목으로 이동">'+n+'</button>':'')+'</span>';}
-    var D='<span class="dash">-</span>';
-    $('segs').innerHTML=box('AF46','제품명')+box(ser,'행정',1)+box(is220?'':'A','버전')+D+box(s.bore,'직경',2)+D+box(s.bp,'배관',3)+D+box(s.cp,'푸셔',4)+D+box(s.spr,'개/폐',5)+D+box(noSen?'':s.sen,'센서',6)+box(qty,'수량',6)+D+box(cab,'선 길이',7);
-    var ad=[]; if(s.cp)ad.push('센터 푸셔'); if(!noSen)ad.push((qty?'근접 센서 1개':'근접 센서 2개')+' · 도그 · 브라켓'); if(s.spr)ad.push('스프링 하부 커버'); if(s.bp)ad.push('밑면 배관'); if(!ad.length)ad.push('없음 (기본형)');
-    $('added').innerHTML='<span style="color:var(--muted)">추가된 부품</span>'+ad.map(function(a){return '<span class="a">+ '+a+'</span>';}).join('');
-    var k=bi<0?1:bi, r=(RANGE[ser]||RANGE[''])[k], st=(STROKE[ser]||STROKE[''])[k];
-    $('kv').innerHTML='<div><small>개폐 범위 (직경)</small><b>'+(r==null?'-':r+' mm')+'</b></div><div><small>JAW 1개 행정</small><b>'+(st==null?'-':st+' mm')+'</b></div><div><small>중량 (표준형)</small><b>'+MASS[k]+' kg</b></div>';
-    var okB=['30','40','55','75','95'].indexOf(s.bore)>=0, okS=!s.spr, ok=okB&&okS;
-    var why=!okB?'AF46-'+s.bore+' 준비 중':!okS?'NO · NC 준비 중':'';
-    var rows=[['3D STEP','.step',ok?(s.bp?'측면 포트 형상':'받기 가능'):why,ok],['2D DXF','.dxf',ok?'받기 가능':why,ok],['PDF','.pdf','준비 중',false]];
-    $('dl').innerHTML='<span class="h">형식</span><span class="h">파일 이름</span><span class="h">상태</span>'+rows.map(function(x){var g=x[3]?'':' style="color:#9aa3b0"';return '<b'+g+'>'+x[0]+'</b><span class="fn"'+g+'>'+pn+x[1]+'</span><span'+(x[3]?' style="color:#1a4fd6;font-weight:600"':'')+'>'+x[2]+'</span>';}).join('')+(ok&&!s.cp?'<span style="grid-column:1/-1;font-size:12px">센터 푸셔 없는 형상은 준비 중이라 STEP은 푸셔가 포함된 원본으로 나갑니다. 2D는 CP 치수가 함께 있는 원본 도면입니다.</span>':'')+(ok&&s.bp?'<span id="bpnote" style="grid-column:1/-1;font-size:12px;color:#b3261e">BP 3D 형상은 준비 중입니다. STEP은 측면 포트 형상으로 받아지며, BP 포트 치수는 2D 도면에서 확인해 주세요.</span>':'');
-    if(s.msgPn&&s.msgPn!==pn){ $('dlMsg').innerHTML=$('dlMsg').dataset.base; s.msgPn=''; }
-    ['dlBtn','dlBtn2'].forEach(function(id,i){var b=$(id); b.disabled=!ok; b.textContent=ok?(i?'2D DXF 받기':'3D STEP 받기'):'준비 중인 사양'; b.dataset.pn=pn; b.dataset.f=i?'dxf':'step';});
-    // 형상: STEP 렌더링 그림(JAW 면 위, CP · 센서 수 · 포트 위치별 12장)
-    var nc=!!s.spr, ns=noSen?0:(qty?1:2), tail='_cp'+(s.cp?1:0)+'_s'+ns+'_'+(s.bp?'bp':'side')+'_'+(nc?'nc':'std')+'.jpg';
-    [['gimg','t'],['gimb','b']].forEach(function(x){var u='img/af46/v2_'+x[1]+tail,e=$(x[0]);if(e.getAttribute('src')!==u)e.setAttribute('src',u);});
-    // 이름표: 고른 옵션만. [글자, 이름표 중심 x, y, 가리키는 점들] (그림 폭 100 기준)
-    var t=[],b=[],d=nc?-10:0,q=nc?-6:0;
-    if(s.cp)t.push(['CP 푸셔',15,18+d,[[26,26+d]]]);
-    if(ns>0){t.push([ns>1?'센서 1':'센서',12,90+d,[[27,72+d]]]);b.push([ns>1?'센서 1':'센서',12,72+q,[[27,49+q]]]);}
-    if(ns>1){t.push(['센서 2',88,90+d,[[73,72+d]]]);b.push(['센서 2',88,72+q,[[73,49+q]]]);}
-    if(s.bp){t.push(['측면 플러그',50,92,[[43,67+d],[57,67+d]]]);b.push(['BP 밑면 포트',50,86,[[42.5,42],[57.5,42]]]);}
-    else t.push(['에어 포트',50,92,[[43,67+d],[57,67+d]]]);
-    if(nc)t.push([s.spr+' 하부 커버',84,56,[[66,68]]]);
-    function tag(L){return L.map(function(a){var w=a[0].replace(/[^가-힣]/g,'').length*4.3+a[0].replace(/[가-힣]/g,'').length*2.5+5;
-      return a[3].map(function(p){return '<line x1="'+a[1]+'" y1="'+a[2]+'" x2="'+p[0]+'" y2="'+p[1]+'"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="1"/>';}).join('')+'<rect x="'+(a[1]-w/2)+'" y="'+(a[2]-3.6)+'" width="'+w+'" height="7.2" rx="1.2"/><text x="'+a[1]+'" y="'+(a[2]+1.6)+'">'+a[0]+'</text>';}).join('');}
-    $('gl_t').innerHTML=tag(t);$('gl_b').innerHTML=tag(b);
-    $('gpn').textContent=pn;
-  }
-  document.getElementById('jn-config').addEventListener('click',function(e){
-    var t=e.target.closest('button'); if(!t)return;
-    if(t.dataset.k){ set(t.dataset.k,t.dataset.v); }
-    else if(t.dataset.go){ s.focus=+t.dataset.go; render(); var r=$('row'+t.dataset.go); if(r)r.scrollIntoView({behavior:'smooth',block:'center'}); }
-    else if(t.id==='copy'){ var v=$('pn').textContent; var done=function(ok){ t.textContent=ok?'복사됨':'복사가 막혀 있음'; if(!ok){ var r=document.createRange(); r.selectNodeContents($('pn')); var g=getSelection(); g.removeAllRanges(); g.addRange(r); $('dlMsg').textContent='브라우저가 복사를 막았습니다. 선택된 품번을 Ctrl + C로 복사해 주세요.'; s.msgPn=v; } setTimeout(function(){t.textContent='품번 복사';},ok?1200:2500); };
-      var old=function(){ var a=document.createElement('textarea'); a.value=v; a.style.cssText='position:fixed;opacity:0'; document.body.appendChild(a); a.select(); var ok=false; try{ ok=document.execCommand('copy'); }catch(e){} a.remove(); done(ok); };
-      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(function(){done(true);},old); else old(); }
-    else if(t.id==='dlBtn'||t.id==='dlBtn2'){ var p=t.dataset.pn, ff=t.dataset.f; s.msgPn=p; var u=(window.JRT_CAD_URL||'')+'?f='+ff+'&pn='+encodeURIComponent(p);
-      var a=document.createElement('a'); a.href=u; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove();
-      $('dlMsg').innerHTML='<span class="mono">'+p+'.'+ff+'</span> 받기를 시작했습니다. 형상은 회사 원본 그대로이고 '+(ff==='dxf'?'파일 이름과 표제란 모델명 · File Name만':'파일 이름과 STEP 머리 이름만')+' 품번으로 바뀝니다. 품번 해석은 참고용이며 주문 확정은 영업 담당 확인으로 합니다.'; }
-    else if(t.id==='dlAll'){ $('dlMsg').innerHTML='<b style="color:var(--red)">준비 중:</b> 전 모델 묶음 받기는 시연 범위 밖입니다.'; }
-  });
-  $('dlMsg').dataset.base=$('dlMsg').innerHTML;
-  render();
-})();
-// H75 사양 선택 / 추천 받기 탭. 추천 받기는 시뮬레이터 그리퍼 단독 모드(?mode=grip)를 띄움(처음 열 때 불러옴)
-(function(){var t=document.querySelector('#jn-config .gtabs');if(!t)return;
-  t.addEventListener('click',function(e){var b=e.target.closest('button[data-gt]');if(!b)return;var k=b.dataset.gt;
-    [].forEach.call(t.querySelectorAll('button'),function(x){x.setAttribute('aria-selected',String(x===b));});
-    document.getElementById('gt_cfg').hidden=k!=='cfg';document.getElementById('gt_rec').hidden=k!=='rec';
-    var f=document.getElementById('gsim');if(k==='rec'&&!f.src)f.src=(window.JRT_SIM_URL||'')+'?mode=grip';});})();
-
 </script>
 </body>
 
