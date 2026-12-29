@@ -200,14 +200,17 @@ function judge(pn){var m;try{m=new RegExp(F.pattern).exec(pn);}catch(e){return '
   for(var i=0;i<(F.rules||[]).length;i++)if(when(F.rules[i].when,v))return F.rules[i].msg;
   for(var k2 in F.ready||{})if(F.ready[k2].indexOf(v[k2]||'')<0)return fill((F.notReadyMsg||{})[k2]||'도면 준비 중입니다. 영업 담당에게 문의해 주십시오.',v);return '';}
 var FR={AF46:[{f:'step',when:{bp:'!empty'},msg:'하면 배관(BP) 3D 형상은 준비 중입니다. 치수는 2D 도면에 있습니다.'},{f:'step',when:{cp:'empty'},msg:'센터 푸셔 미포함 3D 형상은 준비 중입니다.'},{f:'step',when:{ps:'-PS1'},msg:'센서 1개 3D 형상은 준비 중입니다.'}]};   // H121 형식별 준비(대장 fmtRules가 있으면 그것을 씀)
-function fmtNo(pn,f){var m=new RegExp(F.pattern).exec(pn),v={},g=m&&m.groups||{};for(var k in g)v[k]=g[k]||'';var L=F.fmtRules||FR[F.id]||[];for(var i=0;i<L.length;i++)if(L[i].f===f&&when(L[i].when,v))return L[i].msg;return '';}
+function fmtNo(pn,f){var m=new RegExp(F.pattern).exec(pn),v={},g=m&&m.groups||{};for(var k in g)v[k]=g[k]||'';var L=F.fmtRules||FR[F.id]||[];for(var i=0;i<L.length;i++)if(L[i].f===f&&when(L[i].when,v))return L[i].msg;
+  if(F.auto){v.base=fill(F.baseTpl,v);return (F.have[f]||[]).indexOf(fill(F.names[f],v))<0?F.wait:'';}return '';}   // 제품 파일 방식: 도면이 들어온 만큼만 열린다
 function goIn(){var v=$('cadIn').value;$('cadInMsg').textContent='';if(!REG)return;if(!fromPn(v))$('cadInMsg').textContent='등록된 품번 규칙과 맞지 않습니다. 제품 계열과 옵션을 선택해 주십시오.';}
-function famBtns(){var h='';REG.families.forEach(function(f){h+='<button type="button" data-id="'+f.id+'" aria-pressed="'+(F&&F.id===f.id)+'">'+f.title+'</button>';});$('cadFam').innerHTML=h;
+function famBtns(){var h='';if(REG.families.length>8){var G={},n=[];REG.families.forEach(function(f){var g=f.group||'기타';if(!G[g]){G[g]='';n.push(g);}G[g]+='<option value="'+f.id+'"'+(F&&F.id===f.id?' selected':'')+'>'+f.title+'</option>';});
+  $('cadFam').innerHTML='<select aria-label="제품 계열" style="max-width:100%">'+n.map(function(g){return '<optgroup label="'+g+'">'+G[g]+'</optgroup>';}).join('')+'</select>';$('cadFam').firstChild.addEventListener('change',function(e){pick(e.target.value);});return;}
+  REG.families.forEach(function(f){h+='<button type="button" data-id="'+f.id+'" aria-pressed="'+(F&&F.id===f.id)+'">'+f.title+'</button>';});$('cadFam').innerHTML=h;
   $('cadFam').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.id);});});}
-function pick(id){F=REG.families.filter(function(f){return f.id===id;})[0]||REG.families[0];V={};(F.options||[]).forEach(function(o){V[o.key]=o.d!=null?o.d:o.values[0][0];});
+function pick(id){F=REG.families.filter(function(f){return f.id===id;})[0]||REG.families[0];V={};(F.options||[]).forEach(function(o){V[o.key]=o.d!=null?String(o.d):o.values[0][0];});
   history.replaceState(null,'','?f='+F.id);famBtns();form();upd();}
-function form(){var h='';(F.options||[]).forEach(function(o){h+='<label data-k="'+o.key+'"><span>'+o.label+'</span><select data-k="'+o.key+'">'+o.values.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>';}).join('')+'</select></label>';});
-  $('cadForm').innerHTML='<h3>'+F.title+'</h3>'+h;$('cadForm').querySelectorAll('select').forEach(function(s){s.value=V[s.dataset.k];s.addEventListener('change',function(){V[s.dataset.k]=s.value;upd();});});}
+function form(){var h='';(F.options||[]).forEach(function(o){h+='<label data-k="'+o.key+'"><span>'+o.label+'</span>'+(o.num?'<input type="number" data-k="'+o.key+'"></label>':'<select data-k="'+o.key+'">'+o.values.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>';}).join('')+'</select></label>');});
+  $('cadForm').innerHTML='<h3>'+F.title+'</h3>'+h;$('cadForm').querySelectorAll('select,input').forEach(function(s){s.value=V[s.dataset.k];s.addEventListener('change',function(){V[s.dataset.k]=s.value;upd();});});}
 function upd(){(F.options||[]).forEach(function(o){var l=$('cadForm').querySelector('label[data-k="'+o.key+'"]'),on=!o.showIf||when(o.showIf,V);l.hidden=!on;});
   var v={};(F.options||[]).forEach(function(o){v[o.key]=(!o.showIf||when(o.showIf,V))?V[o.key]:'';});
   var pn=fill(F.pnTemplate,v);$('cadPn').textContent=pn;var w=judge(pn),st=$('cadSt'),a=$('cadStep'),b=$('cadDxf');
@@ -216,11 +219,11 @@ function upd(){(F.options||[]).forEach(function(o){var l=$('cadForm').querySelec
   st.textContent='도면 확인 중';st.className='cadst';a.className=b.className='off';
   fetch(API+'?check=1&pn='+encodeURIComponent(pn)).then(function(r){return r.json();}).then(function(j){if($('cadPn').textContent!==pn)return;
     if(!j.ok){st.textContent=j.msg;st.className='cadst bad';return;}
-    st.textContent='다운로드 가능'+(j.note?' · '+j.note:'');st.className='cadst ok';
+    st.textContent='다운로드 가능'+(j.note?', '+j.note:'');st.className='cadst ok';
     a.href=API+'?f=step&pn='+encodeURIComponent(pn);b.href=API+'?f=dxf&pn='+encodeURIComponent(pn);var n3=fmtNo(pn,'step'),n2=fmtNo(pn,'dxf');a.className=j.formats.step&&!n3?'':'off';b.className=j.formats.dxf&&!n2?'':'off';if(n3)a.removeAttribute('href');if(n2)b.removeAttribute('href');if(n3||n2){st.textContent=(n3&&n2?'':(n3?'2D DXF':'3D STEP')+'만 다운로드 가능합니다. ')+(n3||n2);}
     if(!(n3||n2)&&(!j.formats.step||!j.formats.dxf))st.textContent+=' (원본 일부 준비 중)';}).catch(function(){st.textContent='도면 서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주십시오.';st.className='cadst bad';});}
 function fromPn(pn){pn=(pn||'').trim().toUpperCase();for(var i=0;i<REG.families.length;i++){var f=REG.families[i],m;try{m=new RegExp(f.pattern).exec(pn);}catch(e){continue;}if(!m)continue;
-  pick(f.id);var g=m.groups||{};(f.options||[]).forEach(function(o){if(!(o.key in g))return;var x=g[o.key]||'';var vs=o.values.map(function(v){return v[0];});if(vs.indexOf(x)<0&&vs.indexOf('-'+x)>=0)x='-'+x;if(vs.indexOf(x)>=0)V[o.key]=x;});form();upd();return true;}return false;}
+  pick(f.id);var g=m.groups||{};(f.options||[]).forEach(function(o){if(!(o.key in g))return;var x=g[o.key]||'';if(o.num){V[o.key]=x;return;}var vs=o.values.map(function(v){return v[0];});if(vs.indexOf(x)<0&&vs.indexOf('-'+x)>=0)x='-'+x;if(vs.indexOf(x)>=0)V[o.key]=x;});form();upd();return true;}return false;}
 $('cadGo').addEventListener('click',goIn);$('cadIn').addEventListener('keydown',function(e){if(e.key==='Enter')goIn();});
 fetch(API+'?list=1').then(function(r){return r.json();}).then(function(j){if(!j||j.fmt!=='JRTCAD')throw 0;REG=j;if(!(q.get('pn')&&fromPn(q.get('pn'))))pick(q.get('f'));}).catch(function(){$('cadFam').innerHTML='<span class="cadst bad">도면 목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주십시오.</span>';});
 })();</script>
