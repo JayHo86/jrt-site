@@ -161,30 +161,44 @@
 #container.tech.simp .contents .section{padding-top:20px}
 .jn .simbar .simsel{padding:0;margin:0}
 .jn .frame{height:calc(100vh - 108px);min-height:560px}
+/* H147 안쪽 화면이 높이를 알려 오면(.fit) 테두리와 안쪽 스크롤 없이 홈페이지에 이어 붙인다. 제목은 안쪽 화면 것을 쓴다 */
+.jn.fit .frame{border:0;background:#fff;min-height:0;overflow:visible}.jn.fit .wait{background:#fff;justify-content:flex-start;padding-top:160px}
+.jn.fit .simbar{position:relative;z-index:2;width:max-content;margin:0 0 -34px auto;padding:0;gap:8px}.jn.fit #simTitle{display:none}
+#container.tech.simp .contents .section:has(.fit){padding-top:36px}
+@media(max-width:700px){.jn.fit .simbar{margin:0 0 14px;width:auto}#container.tech.simp .contents .section:has(.fit){padding-top:16px}}
 body:has(#container.simp) .floating-btn,body:has(#container.simp) .floating_amuten{display:none}</style>
     <div id="svis"><div class="inner"><div class="title"><h3>직교 선정</h3><h2>기술자료</h2></div>
 <div id="tab-menu"><div class="inner"><a href="../main/index.html" class="home-btn"><img src="../images/home_btn.svg" alt=""></a><div><span>기술자료</span><ul><li><a href="../about/greeting.html">회사소개</a></li><li><a href="https://www.jrtfa.com/kor/product/products.html">제품 정보</a></li><li><a href="https://www.jrtfa.com/kor/business/korea.html">영업망</a></li><li><a href="https://www.jrtfa.com/kor/data/list.html">PR</a></li><li><a href="https://www.jrtfa.com/kor/support/list.html">지원</a></li><li><a href="https://www.jrtfa.com/kor/contact/inquiry.html">고객센터</a></li><li><a href="https://www.jrtfa.com/kor/recruit/list.html">인재채용</a></li><li class='active'><a href="index.html">기술자료</a></li></ul></div><div><span>직교 선정</span><ul><li><a href="index.html">기술자료</a></li><li class='active'><a href="simulator.html">직교 선정</a></li><li><a href="simulator.html#grip">그리퍼 선정</a></li></ul></div></div></div>
     </div></div>
     <div class="contents"><div class="section"><div class="inner jn">
 <div class="simbar"><b id="simTitle" style="font-size:18px;font-weight:600">직교 선정</b>
-<div class="simsel"><label for="simKind">화면</label><select id="simKind"><option value="grip">그리퍼 선정</option><option value="">직교 선정</option></select></div>
-<a class="btn btn-line" style="margin-left:auto;font-size:14px;min-height:34px;padding:0 12px" href="index.html">다운로드 센터</a>
-<a class="btn btn-line" id="newWin" href="#" target="_blank" rel="noopener" style="font-size:14px;min-height:34px;padding:0 12px">새 창으로 열기</a></div>
+
+<a class="btn btn-line" id="simOther" style="margin-left:auto;font-size:14px;min-height:34px;padding:0 12px" href="#grip">그리퍼 선정</a>
+<a class="btn btn-line" style="font-size:14px;min-height:34px;padding:0 12px" href="index.html">다운로드 센터</a></div>
 <div class="frame"><div class="wait" id="wait"><b>화면을 불러오는 중입니다</b><span>계속 나오지 않으면 잠시 후 다시 시도해 주십시오.</span></div>
-<iframe id="sim" title="직교 선정" referrerpolicy="no-referrer"></iframe></div>
+<iframe id="sim" allow="clipboard-write" title="직교 선정" referrerpolicy="no-referrer"></iframe></div>
 <script src="cfg.js"></script>
-<script>(function(){var O=window.JRT_ORIGIN,u=window.JRT_SIM_URL,$=function(i){return document.getElementById(i);},f=$('sim'),w=$('wait'),n=$('newWin'),t=$('simKind'),cur=null;
+<script>(function(){var O=window.JRT_ORIGIN,u=window.JRT_SIM_URL,$=function(i){return document.getElementById(i);},f=$('sim'),w=$('wait'),t=$('simOther'),box=document.querySelector('.inner.jn'),fr=box.querySelector('.frame'),fit=false,vh=0,cur=null;
 // 주소 뒤 이름으로 화면을 고른다: 없음 = 직교 선정, #grip = 그리퍼 선정, #product=제품 = 옵션과 도면(제품 자료에 등록된 것 모두)
 function read(){var h=location.hash,m=/^#product=([\w-]+)$/.exec(h);return h==='#grip'?['grip','?mode=grip','그리퍼 선정']:m?['product','?mode=product&p='+m[1],m[1]+' 옵션 선택']:['','','직교 선정'];}
-function name(k,T){t.value=k;if(k==='product')t.selectedIndex=-1;$('simTitle').textContent=T;f.title=T;document.title=T+' | 주강로보테크';var h=document.querySelector('#svis h3');if(h)h.textContent=T;}
-function go(){var r=read(),s=u+r[1];if(s===cur)return;cur=s;name(r[0],r[2]);n.href=s;w.style.display='';f.contentWindow?f.contentWindow.location.replace(s):f.src=s;}
+function name(k,T){t.textContent=k==='grip'?'직교 선정':'그리퍼 선정';t.setAttribute('href',k==='grip'?'#':'#grip');$('simTitle').textContent=T;f.title=T;document.title=T+' | 주강로보테크';var h=document.querySelector('#svis h3');if(h)h.textContent=T;h=document.querySelectorAll('#tab-menu .inner>div>span')[1];if(h)h.textContent=T;}
+function go(){var r=read(),s=u+r[1];if(s===cur)return;cur=s;name(r[0],r[2]);w.style.display='';f.contentWindow?f.contentWindow.location.replace(s):f.src=s;}
 f.addEventListener('load',function(){w.style.display='none';});
-t.addEventListener('change',function(){location.hash=t.value;if(!t.value)go();});
 window.addEventListener('hashchange',go);
+// H147 한 페이지로 이어 붙이기: 안쪽 화면이 보낸 높이로 틀을 맞추고, 화면 이동 부탁은 홈페이지가 대신한다. 보내지 않는 옛 화면이면 고정 높이 그대로
+function host(){var v=document.documentElement.clientHeight;if(Math.abs(v-vh)>120||!vh)vh=v;try{f.contentWindow.postMessage({jrtHost:vh},O);}catch(e){}}
+var hd=document.querySelector('header'),H=104;
+window.addEventListener('message',function(e){var d=e.data;if(e.origin!==O||e.source!==f.contentWindow||!d||!d.jrtFit)return;
+if(d.jrtFit==='hi')host();
+else if(d.jrtFit==='h'&&d.h>0&&d.h<60000){if(!fit){fit=true;box.classList.add('fit');}fr.style.height=Math.ceil(d.h)+'px';w.style.display='none';}
+else if(d.jrtFit==='to'&&fit){H=Math.min(180,Math.max(60,hd?hd.getBoundingClientRect().height:0))+8;var y=f.getBoundingClientRect().top+(+d.y||0),h=+d.h||0,V=document.documentElement.clientHeight,g=null;
+if(d.block==='top'){if(y<H)g=y-H-16;}else if(d.block==='nearest'){if(y<H)g=y-H-8;else if(y+h>V)g=Math.min(y+h-V+16,y-H-8);}else if(d.block==='center')g=y-Math.max(H,(V+H-h)/2);else g=y-H-8;
+if(g!==null)window.scrollBy({top:g,behavior:d.block==='top'?'auto':'smooth'});}});
+var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(fit)host();},200);});
 // 그리퍼 선정에서 직교로, 직교에서 그리퍼로 넘어가면 제목과 주소도 맞춘다
 window.addEventListener('message',function(e){if(e.origin!==O||e.source!==f.contentWindow||!e.data||!e.data.jrtSim)return;var g=e.data.jrtSim==='grip';if((g?'grip':'')===read()[0]&&!e.data.from)return;history.replaceState(null,'',g?'#grip':location.pathname+location.search);cur=null;name(g?'grip':'',g?'그리퍼 선정':'직교 선정');});
 go();
-function toTool(){if(window.scrollY<10)window.scrollTo({top:document.querySelector('.jn .frame').getBoundingClientRect().top+window.scrollY-104,behavior:'smooth'});}   // H91 들어오면 도구 위치로
+function toTool(){if(!vh&&window.scrollY<10)window.scrollTo({top:document.querySelector('.jn .frame').getBoundingClientRect().top+window.scrollY-104,behavior:'smooth'});}   // H91 들어오면 도구 위치로
 if(document.readyState==='complete')setTimeout(toTool,300);else window.addEventListener('load',function(){setTimeout(toTool,300);});})();</script>
     </div></div></div>
 </div>
