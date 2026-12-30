@@ -160,7 +160,8 @@
 #container.tech.simp #svis{height:165px}#container.tech.simp #svis .title{display:none}
 #container.tech.simp .contents .section{padding-top:20px}
 .jn .simbar .simsel{padding:0;margin:0}
-.jn .frame{height:calc(100vh - 108px);min-height:560px}
+.jn .frame{height:calc(100vh - 108px);min-height:560px;border:0;background:#fff}.jn .wait{background:#fff}
+html:has(.jn.lone),body:has(.jn.lone){overflow:hidden}.jn.lone .frame{min-height:0}
 /* H147 안쪽 화면이 높이를 알려 오면(.fit) 테두리와 안쪽 스크롤 없이 홈페이지에 이어 붙인다. 제목은 안쪽 화면 것을 쓴다 */
 .jn.fit .frame{border:0;background:#fff;min-height:0;overflow:visible}.jn.fit .wait{background:#fff;justify-content:flex-start;padding-top:160px}
 .jn.fit .simbar{position:relative;z-index:2;width:max-content;margin:0 0 -34px auto;padding:0;gap:8px}.jn.fit #simTitle{display:none}
@@ -177,19 +178,22 @@ body:has(#container.simp) .floating-btn,body:has(#container.simp) .floating_amut
 <a class="btn btn-line" style="font-size:14px;min-height:34px;padding:0 12px" href="index.html">다운로드 센터</a></div>
 <div class="frame"><div class="wait" id="wait"><b>화면을 불러오는 중입니다</b><span>계속 나오지 않으면 잠시 후 다시 시도해 주십시오.</span></div>
 <iframe id="sim" allow="clipboard-write" title="직교 선정" referrerpolicy="no-referrer"></iframe></div>
-<script src="cfg.js"></script>
-<script>(function(){var O=window.JRT_ORIGIN,u=window.JRT_SIM_URL,$=function(i){return document.getElementById(i);},f=$('sim'),w=$('wait'),t=$('simOther'),box=document.querySelector('.inner.jn'),fr=box.querySelector('.frame'),fit=false,vh=0,cur=null;
+<script src="cfg.js?v=2"></script>
+<script>(function(){var O=window.JRT_ORIGIN,u=window.JRT_SIM_URL,$=function(i){return document.getElementById(i);},f=$('sim'),w=$('wait'),t=$('simOther'),box=document.querySelector('.inner.jn'),fr=box.querySelector('.frame'),fit=false,vh=0,hi=false,try1=0,cur=null;
 // 주소 뒤 이름으로 화면을 고른다: 없음 = 직교 선정, #grip = 그리퍼 선정, #product=제품 = 옵션과 도면(제품 자료에 등록된 것 모두)
 function read(){if(window.JRT_ORTHO===false&&!/^#(grip$|product=)/.test(location.hash))history.replaceState(null,'','#grip');var h=location.hash,m=/^#product=([\w-]+)$/.exec(h);return h==='#grip'?['grip','?mode=grip','그리퍼 선정']:m?['product','?mode=product&p='+m[1],m[1]+' 옵션 선택']:['','','직교 선정'];}
 function name(k,T){t.textContent=k==='grip'?'직교 선정':'그리퍼 선정';t.setAttribute('href',k==='grip'?'#':'#grip');$('simTitle').textContent=T;f.title=T;document.title=T+' | 주강로보테크';var h=document.querySelector('#svis h3');if(h)h.textContent=T;h=document.querySelectorAll('#tab-menu .inner>div>span')[1];if(h)h.textContent=T;}
-function go(){var r=read(),s=u+r[1];if(s===cur)return;cur=s;name(r[0],r[2]);w.style.display='';f.contentWindow?f.contentWindow.location.replace(s):f.src=s;}
-f.addEventListener('load',function(){w.style.display='none';});
+function go(){var r=read(),s=u+r[1];if(s===cur)return;cur=s;hi=false;try1=0;name(r[0],r[2]);w.style.display='';f.contentWindow?f.contentWindow.location.replace(s):f.src=s;}
+// 안쪽 화면이 신호(hi)를 보내지 않으면 브라우저에 저장된 옛 판이므로 새 주소로 한 번 다시 받는다. 그래도 없으면 바깥 스크롤을 잠가 스크롤이 하나만 보이게 한다(.lone)
+f.addEventListener('load',function(){if(!cur||hi){w.style.display='none';hi=false;return;}
+if(!try1){try1=1;f.contentWindow.location.replace(cur+(cur.indexOf('?')<0?'?':'&')+'r='+Date.now());return;}
+w.style.display='none';if(!fit){box.classList.add('lone');window.scrollTo(0,0);fr.style.height=Math.max(320,document.documentElement.clientHeight-fr.getBoundingClientRect().top)+'px';}});
 window.addEventListener('hashchange',go);
 // H147 한 페이지로 이어 붙이기: 안쪽 화면이 보낸 높이로 틀을 맞추고, 화면 이동 부탁은 홈페이지가 대신한다. 보내지 않는 옛 화면이면 고정 높이 그대로
 function host(){var v=document.documentElement.clientHeight;if(Math.abs(v-vh)>120||!vh)vh=v;try{f.contentWindow.postMessage({jrtHost:vh,ortho:window.JRT_ORTHO!==false},O);}catch(e){}}
 var hd=document.querySelector('header'),H=104;
 window.addEventListener('message',function(e){var d=e.data;if(e.origin!==O||e.source!==f.contentWindow||!d||!d.jrtFit)return;
-if(d.jrtFit==='hi')host();
+if(d.jrtFit==='hi'){hi=true;host();}
 else if(d.jrtFit==='h'&&d.h>0&&d.h<60000){if(!fit){fit=true;box.classList.add('fit');}fr.style.height=Math.ceil(d.h)+'px';w.style.display='none';}
 else if(d.jrtFit==='to'&&fit){H=Math.min(180,Math.max(60,hd?hd.getBoundingClientRect().height:0))+8;var y=f.getBoundingClientRect().top+(+d.y||0),h=+d.h||0,V=document.documentElement.clientHeight,g=null;
 if(d.block==='top'){if(y<H)g=y-H-16;}else if(d.block==='nearest'){if(y<H)g=y-H-8;else if(y+h>V)g=Math.min(y+h-V+16,y-H-8);}else if(d.block==='center')g=y-Math.max(H,(V+H-h)/2);else g=y-H-8;
