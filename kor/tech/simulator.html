@@ -178,7 +178,7 @@ body:has(#container.simp) .floating-btn,body:has(#container.simp) .floating_amut
 <a class="btn btn-line" style="font-size:14px;min-height:34px;padding:0 12px" href="index.html">다운로드 센터</a></div>
 <div class="frame"><div class="wait" id="wait"><b>화면을 불러오는 중입니다</b><span>계속 나오지 않으면 잠시 후 다시 시도해 주십시오.</span></div>
 <iframe id="sim" allow="clipboard-write" title="직교 선정" referrerpolicy="no-referrer"></iframe></div>
-<script src="cfg.js?v=2"></script>
+<script src="cfg.js?v=3"></script>
 <script>(function(){var O=window.JRT_ORIGIN,u=window.JRT_SIM_URL,$=function(i){return document.getElementById(i);},f=$('sim'),w=$('wait'),t=$('simOther'),box=document.querySelector('.inner.jn'),fr=box.querySelector('.frame'),fit=false,vh=0,hi=false,try1=0,cur=null;
 // 주소 뒤 이름으로 화면을 고른다: 없음 = 직교 선정, #grip = 그리퍼 선정, #product=제품 = 옵션과 도면(제품 자료에 등록된 것 모두)
 function read(){if(window.JRT_ORTHO===false&&!/^#(grip$|product=)/.test(location.hash))history.replaceState(null,'','#grip');var h=location.hash,m=/^#product=([\w-]+)$/.exec(h);return h==='#grip'?['grip','?mode=grip','그리퍼 선정']:m?['product','?mode=product&p='+m[1],m[1]+' 옵션 선택']:['','','직교 선정'];}
