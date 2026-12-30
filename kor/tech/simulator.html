@@ -180,13 +180,13 @@ body:has(#container.simp) .floating-btn,body:has(#container.simp) .floating_amut
 <script src="cfg.js"></script>
 <script>(function(){var O=window.JRT_ORIGIN,u=window.JRT_SIM_URL,$=function(i){return document.getElementById(i);},f=$('sim'),w=$('wait'),t=$('simOther'),box=document.querySelector('.inner.jn'),fr=box.querySelector('.frame'),fit=false,vh=0,cur=null;
 // 주소 뒤 이름으로 화면을 고른다: 없음 = 직교 선정, #grip = 그리퍼 선정, #product=제품 = 옵션과 도면(제품 자료에 등록된 것 모두)
-function read(){var h=location.hash,m=/^#product=([\w-]+)$/.exec(h);return h==='#grip'?['grip','?mode=grip','그리퍼 선정']:m?['product','?mode=product&p='+m[1],m[1]+' 옵션 선택']:['','','직교 선정'];}
+function read(){if(window.JRT_ORTHO===false&&!/^#(grip$|product=)/.test(location.hash))history.replaceState(null,'','#grip');var h=location.hash,m=/^#product=([\w-]+)$/.exec(h);return h==='#grip'?['grip','?mode=grip','그리퍼 선정']:m?['product','?mode=product&p='+m[1],m[1]+' 옵션 선택']:['','','직교 선정'];}
 function name(k,T){t.textContent=k==='grip'?'직교 선정':'그리퍼 선정';t.setAttribute('href',k==='grip'?'#':'#grip');$('simTitle').textContent=T;f.title=T;document.title=T+' | 주강로보테크';var h=document.querySelector('#svis h3');if(h)h.textContent=T;h=document.querySelectorAll('#tab-menu .inner>div>span')[1];if(h)h.textContent=T;}
 function go(){var r=read(),s=u+r[1];if(s===cur)return;cur=s;name(r[0],r[2]);w.style.display='';f.contentWindow?f.contentWindow.location.replace(s):f.src=s;}
 f.addEventListener('load',function(){w.style.display='none';});
 window.addEventListener('hashchange',go);
 // H147 한 페이지로 이어 붙이기: 안쪽 화면이 보낸 높이로 틀을 맞추고, 화면 이동 부탁은 홈페이지가 대신한다. 보내지 않는 옛 화면이면 고정 높이 그대로
-function host(){var v=document.documentElement.clientHeight;if(Math.abs(v-vh)>120||!vh)vh=v;try{f.contentWindow.postMessage({jrtHost:vh},O);}catch(e){}}
+function host(){var v=document.documentElement.clientHeight;if(Math.abs(v-vh)>120||!vh)vh=v;try{f.contentWindow.postMessage({jrtHost:vh,ortho:window.JRT_ORTHO!==false},O);}catch(e){}}
 var hd=document.querySelector('header'),H=104;
 window.addEventListener('message',function(e){var d=e.data;if(e.origin!==O||e.source!==f.contentWindow||!d||!d.jrtFit)return;
 if(d.jrtFit==='hi')host();
